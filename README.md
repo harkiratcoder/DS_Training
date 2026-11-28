@@ -1,6 +1,6 @@
 # 📊 Data Science & AI Internship
 
-> A comprehensive 45-day Data Science & Artificial Intelligence Internship focused on Python, SQL, Machine Learning, AI Automation, and Business Intelligence.
+> A comprehensive 45-day Data Science & Artificial Intelligence Internship focused on Python, data analysis, SQL, Machine Learning, AI Automation, and real-world project development.
 
 ![Python](https://img.shields.io/badge/Python-3.x-blue?logo=python)
 ![NumPy](https://img.shields.io/badge/NumPy-Library-blue)
@@ -8,32 +8,78 @@
 ![SQL](https://img.shields.io/badge/SQL-Database-orange)
 ![Machine Learning](https://img.shields.io/badge/Machine-Learning-green)
 ![Power BI](https://img.shields.io/badge/Power%20BI-Dashboard-yellow)
-![Status](https://img.shields.io/badge/Status-Completed-success)
+![Status](https://img.shields.io/badge/Status-In%20Progress-yellow)
 
 ---
 
 ## 📖 About
 
-This repository contains my work, assignments, practice notebooks, and projects completed during the **45-Day Data Science & AI Internship**. The training covered the complete data science workflow—from Python programming and data analysis to machine learning, AI automation, and dashboard development.
+This repository documents my work and learning journey throughout the **45-Day Data Science & AI Internship**.
+
+It contains:
+
+- Daily training reports
+- Practice notebooks
+- Data analysis exercises
+- SQL practice
+- Machine Learning experiments
+- Feature engineering
+- Model training and evaluation
+- AI automation work
+- Assignments
+- End-to-end project development
+
+The training covers the complete data science workflow — from Python programming and data preprocessing to machine learning, automation, application development, and deployment.
 
 ---
 
-## 🛠️ Technologies Used
+# 🛠️ Technologies & Tools
 
+### Programming & Data Analysis
 - Python
 - NumPy
 - Pandas
 - Matplotlib
 - Seaborn
+
+### Databases
 - SQL
-- Machine Learning
-- Power BI / Tableau
+- Database Management
+
+### Machine Learning
+- Scikit-learn
+- XGBoost
+- Regression
+- Classification
+- Clustering
+- Feature Engineering
+- Hyperparameter Tuning
+- Model Evaluation
+
+### AI & Automation
+- Python Automation
 - APIs
-- n8n / Make
+- n8n
+- Make
+- AI Agents
+
+### Development & Deployment
+- React
+- TypeScript
+- Vite
+- Flask
+- Git
+- GitHub
+- Vercel
+- Render
+
+### Business Intelligence
+- Power BI
+- Tableau
 
 ---
 
-# 📚 Curriculum
+# 📚 Internship Curriculum
 
 ## 🔹 Phase 1 – Python for Data Analysis
 
@@ -103,94 +149,85 @@ This repository contains my work, assignments, practice notebooks, and projects 
 
 ---
 
-## 🔹 Phase 6 – Capstone Project
+## 🔹 Phase 6 – Project Development
 
-- Real-Time Sales Data Analysis
-- Business Dashboard
-- Power BI / Tableau
-- Final Presentation
-
----
-
-# 📂 Repository Structure
-
-```
-Data-Science-AI-Internship/
-│
-├── Python/
-├── NumPy/
-├── Pandas/
-├── Data-Cleaning/
-├── Statistics/
-├── Visualization/
-├── SQL/
-├── Machine-Learning/
-├── AI-Automation/
-├── Capstone-Project/
-├── Assignments/
-└── README.md
-```
-
----
-
-# 🎯 Learning Outcomes
-
-✔ Python Programming
-
-✔ Data Analysis
-
-✔ Data Cleaning
-
-✔ Data Visualization
-
-✔ Business Statistics
-
-✔ SQL Queries
-
-✔ Machine Learning Algorithms
-
-✔ AI Workflow Automation
-
-✔ Dashboard Development
-
-✔ Real-world Project Experience
-
----
-
-# 🚀 Internship Deliverables
-
-- Python Programming Skills
-- SQL Proficiency
-- Machine Learning Fundamentals
-- AI Automation Basics
-- GitHub Portfolio Projects
-- Official Internship Certificate
-
----
-
-## 📈 Capstone Project
-
-**Real-Time Sales Data Analytics Dashboard**
-
-Features:
-
-- Data Cleaning
+- Problem Identification
+- Dataset Understanding
+- Data Preprocessing
 - Exploratory Data Analysis
-- Business Insights
-- Sales Forecasting
-- Interactive Dashboard
-- Final Presentation
+- Feature Engineering
+- Model Training
+- Model Comparison
+- Hyperparameter Tuning
+- Model Serialization
+- Backend API Development
+- Frontend Development
+- API Integration
+- Cloud Deployment
 
 ---
 
-## 👨‍💻 Author
+# 🏥 Major Project
 
-**Harkirat Singh**
+## Hospital AI – Patient Stay Prediction System
 
-B.Tech CSE Student
+An end-to-end machine learning application designed to predict a patient's expected hospital stay category based on patient and hospital-related information.
 
-Aspiring Software Developer | Data Science Enthusiast | AI & ML Learner
+### Key Features
 
----
+- Interactive healthcare dashboard
+- Patient stay prediction
+- Machine learning powered predictions
+- Data analytics and visualizations
+- Patient prediction interface
+- Light and dark mode
+- REST API integration
+- Cloud deployment
 
-⭐ If you found this repository helpful, don't forget to star it!
+### Technology Stack
+
+**Frontend**
+- React
+- TypeScript
+- Vite
+- Tailwind CSS
+
+**Backend**
+- Python
+- Flask
+- Flask-CORS
+- Gunicorn
+
+**Machine Learning**
+- Pandas
+- NumPy
+- Scikit-learn
+- XGBoost
+- Joblib
+
+**Deployment**
+- Vercel
+- Render
+
+### Architecture
+
+```text
+                    User
+                     │
+                     ▼
+             React / Vite Frontend
+                     │
+                     ▼
+                   Vercel
+                     │
+                REST API
+                     │
+                     ▼
+              Flask Backend
+                     │
+                     ▼
+             Machine Learning
+                  Model
+                     │
+                     ▼
+          Patient Stay Prediction

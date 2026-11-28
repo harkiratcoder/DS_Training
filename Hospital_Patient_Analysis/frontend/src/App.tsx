@@ -10,10 +10,13 @@ import MainLayout from "./components/MainLayout";
 import PredictionModal from "./components/PredictionModal";
 
 import Dashboard from "./pages/Dashboard";
+import Prediction from "./pages/Prediction";
+import Analytics from "./pages/Analytics";
+import ModelEvaluation from "./pages/ModelEvaluation";
+import BulkPrediction from "./pages/BulkPrediction";
 
 function App() {
-  const [predictionOpen, setPredictionOpen] =
-    useState(false);
+  const [predictionOpen, setPredictionOpen] = useState(false);
 
   return (
     <BrowserRouter>
@@ -23,62 +26,58 @@ function App() {
         }
       >
         <Routes>
-
           <Route
             path="/"
-            element={
-              <Navigate
-                to="/dashboard"
-                replace
-              />
-            }
+            element={<Navigate to="/dashboard" replace />}
           />
 
+          {/* Overview */}
           <Route
             path="/dashboard"
             element={<Dashboard />}
           />
 
+          {/* Patient Stay Intelligence */}
           <Route
             path="/prediction"
-            element={
-              <Navigate
-                to="/dashboard"
-                replace
-              />
-            }
+            element={<Prediction />}
+          />
+          <Route
+            path="/bulk-prediction"
+            element={<BulkPrediction />}
           />
 
+          {/* Stay Analytics */}
           <Route
             path="/analytics"
-            element={
-              <Navigate
-                to="/dashboard"
-                replace
-              />
-            }
+            element={<Analytics />}
           />
 
+          {/* Model Evaluation */}
+          <Route
+            path="/model-evaluation"
+            element={<ModelEvaluation />}
+          />
+
+          {/* Clean Redirects for Removed Routes */}
+          <Route
+            path="/prediction-history"
+            element={<Navigate to="/prediction" replace />}
+          />
+          <Route
+            path="/flow-intelligence"
+            element={<Navigate to="/dashboard" replace />}
+          />
           <Route
             path="/about"
-            element={
-              <Navigate
-                to="/dashboard"
-                replace
-              />
-            }
+            element={<Navigate to="/dashboard" replace />}
           />
 
+          {/* Catch-all redirect */}
           <Route
             path="*"
-            element={
-              <Navigate
-                to="/dashboard"
-                replace
-              />
-            }
+            element={<Navigate to="/dashboard" replace />}
           />
-
         </Routes>
       </MainLayout>
 

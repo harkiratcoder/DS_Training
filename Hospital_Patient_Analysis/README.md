@@ -1,49 +1,81 @@
-# 🏥 Hospital Patient Analysis & Insights Dashboard
+# Data Science Training
 
-## 📌 Overview
-An end-to-end Data Science project that analyzes hospital patient records to discover trends in patient demographics, diseases, admissions, and hospital revenue.
+A structured Data Science and Machine Learning training repository documenting my learning journey, practical experiments, daily progress, and project development.
 
-The project covers the complete Data Science lifecycle:
-- Data Collection
-- Data Cleaning
-- Exploratory Data Analysis (EDA)
-- Data Visualization
-- SQL Analysis
-- Machine Learning
-- Interactive Dashboard
-- Deployment
+## Overview
 
----
+This repository contains:
 
-## 🎯 Objectives
+- Daily training reports
+- Python programming practice
+- NumPy and Pandas exercises
+- Data cleaning and preprocessing
+- Exploratory Data Analysis
+- Data visualization
+- Statistics
+- SQL and database practice
+- Machine Learning experiments
+- Model training and evaluation
+- Feature engineering
+- Hyperparameter tuning
+- End-to-end machine learning project
 
-- Analyze patient demographics
-- Identify common diseases
-- Analyze monthly admissions
-- Study department performance
-- Predict hospital bills
-- Predict patient length of stay
+## Training Progress
 
----
+| Phase | Topics |
+|---|---|
+| Phase 1 | Python Essentials |
+| Phase 2 | NumPy & Pandas |
+| Phase 3 | Data Cleaning |
+| Phase 4 | Data Visualization & Statistics |
+| Phase 5 | SQL & Database Management |
+| Phase 6 | Machine Learning |
+| Phase 7 | End-to-End Project |
 
-## 🛠️ Tech Stack
+## Major Project
 
+### Hospital Patient Stay Prediction System
+
+An end-to-end machine learning application designed to predict a patient's expected hospital stay category based on patient-related information.
+
+### Technologies
+
+**Frontend**
+- React
+- TypeScript
+- Vite
+- Tailwind CSS
+
+**Backend**
 - Python
+- Flask
+- Flask-CORS
+
+**Machine Learning**
 - Pandas
 - NumPy
-- Matplotlib
-- Seaborn
-- Plotly
-- SQLite
 - Scikit-learn
-- Streamlit
-- Git & GitHub
+- XGBoost
+- Joblib
 
----
+**Deployment**
+- Vercel
+- Render
+- GitHub
 
-## 📁 Project Structure
+### Project Architecture
 
-Project is currently under development.
-
-Status:
-🚧 Phase 1 - Project Setup
+```text
+Patient Input
+     ↓
+React Frontend
+     ↓
+Vercel
+     ↓
+Flask REST API
+     ↓
+Render
+     ↓
+Machine Learning Model
+     ↓
+Patient Stay Prediction

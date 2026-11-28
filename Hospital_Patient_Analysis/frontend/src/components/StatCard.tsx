@@ -35,11 +35,11 @@ const StatCard = ({
           shrink-0
           items-center justify-center
           rounded-2xl
-          bg-orange-50
-          text-orange-500
+          bg-blue-50
+          text-blue-600
 
-          dark:bg-orange-500/10
-          dark:text-orange-400
+          dark:bg-blue-500/10
+          dark:text-blue-400
         "
       >
         <Icon size={26} />

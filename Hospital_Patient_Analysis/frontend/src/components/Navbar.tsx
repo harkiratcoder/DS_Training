@@ -3,52 +3,31 @@ import ThemeToggle from "./ThemeToggle";
 
 interface NavbarProps {
   onMenuClick: () => void;
+  pageTitle?: string;
 }
 
-const Navbar = ({ onMenuClick }: NavbarProps) => {
+const Navbar = ({ onMenuClick, pageTitle }: NavbarProps) => {
   return (
-    <header
-      className="
-        flex
-        items-center
-        justify-between
-        px-8
-        py-5
+    <header className="sticky top-0 z-30 flex h-14 items-center justify-between border-b border-slate-200 bg-white/95 px-5 backdrop-blur-sm transition-colors duration-300 dark:border-slate-800 dark:bg-[#0d1117]/95">
+      {/* Left — hamburger + breadcrumb */}
+      <div className="flex items-center gap-3">
+        <button
+          onClick={onMenuClick}
+          aria-label="Toggle sidebar"
+          className="flex h-8 w-8 items-center justify-center rounded-lg text-slate-500 transition hover:bg-slate-100 hover:text-slate-700 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-slate-200"
+        >
+          <Menu size={18} />
+        </button>
 
-        bg-white
-        dark:bg-[#0F172A]
+        {pageTitle && (
+          <span className="text-sm font-semibold text-slate-700 dark:text-slate-300">
+            {pageTitle}
+          </span>
+        )}
+      </div>
 
-        border-b
-        border-slate-200
-        dark:border-slate-800
-
-        transition-colors
-        duration-300
-      "
-    >
-      <button
-        onClick={onMenuClick}
-        className="
-          flex
-          h-10
-          w-10
-          items-center
-          justify-center
-          rounded-xl
-
-          text-slate-700
-          hover:bg-slate-100
-
-          dark:text-slate-300
-          dark:hover:bg-slate-800
-
-          transition
-        "
-      >
-        <Menu size={24} />
-      </button>
-
-      <div className="flex items-center gap-4">
+      {/* Right — theme toggle */}
+      <div className="flex items-center gap-3">
         <ThemeToggle />
       </div>
     </header>

@@ -1,584 +1,236 @@
-import { useState } from "react";
-
-import Footer from "../components/Footer";
 import {
-  Activity,
+  ArrowRight,
   BarChart3,
+  Brain,
   Building2,
-  CalendarDays,
-  CheckCircle2,
+  Calendar,
   Database,
-  FolderOpen,
-  Settings2,
+  Layers,
   Sparkles,
-  Target,
+  Upload,
   Users,
 } from "lucide-react";
+import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 
-import StatCard from "../components/StatCard";
 import DatasetModal from "../components/DatasetModal";
-import {
-  DepartmentChart,
-  StayDistributionChart,
-} from "../components/Charts";
+import Footer from "../components/Footer";
+import StatCard from "../components/StatCard";
 
-const Dashboard = () => {
-  
+// =========================================================
+// QUICK ACTION CARD COMPONENT
+// =========================================================
 
-  const [datasetOpen, setDatasetOpen] = useState(false);
+interface QuickCardProps {
+  icon: React.ElementType;
+  title: string;
+  description: string;
+  cta: string;
+  onClick: () => void;
+  accent?: "blue" | "violet" | "indigo";
+}
 
-  const openDatasetSummary = () => {
-    setDatasetOpen(true);
+const QuickCard = ({
+  icon: Icon,
+  title,
+  description,
+  cta,
+  onClick,
+  accent = "blue",
+}: QuickCardProps) => {
+  const accentMap: Record<string, string> = {
+    blue: "bg-blue-50 text-blue-600 dark:bg-blue-500/10 dark:text-blue-400",
+    violet:
+      "bg-violet-50 text-violet-600 dark:bg-violet-500/10 dark:text-violet-400",
+    indigo:
+      "bg-indigo-50 text-indigo-600 dark:bg-indigo-500/10 dark:text-indigo-400",
+  };
+  const btnMap: Record<string, string> = {
+    blue: "bg-blue-600 hover:bg-blue-700 shadow-blue-500/20",
+    violet: "bg-violet-600 hover:bg-violet-700 shadow-violet-500/20",
+    indigo: "bg-indigo-600 hover:bg-indigo-700 shadow-indigo-500/20",
   };
 
   return (
-    <div className="space-y-8">
-
-      {/* ================= HERO SECTION ================= */}
-
-      <section
-        className="
-          rounded-3xl
-          border border-orange-200
-          bg-orange-50
-          p-10
-
-          dark:border-orange-500/30
-          dark:bg-[#15120f]
-        "
+    <div className="flex flex-col rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition-shadow hover:shadow-md dark:border-slate-800 dark:bg-[#131920]">
+      <div
+        className={`mb-4 flex h-11 w-11 items-center justify-center rounded-xl ${accentMap[accent]}`}
       >
-        <div className="flex items-center justify-between gap-10">
+        <Icon size={22} />
+      </div>
+      <h3 className="text-base font-bold text-slate-900 dark:text-white">
+        {title}
+      </h3>
+      <p className="mt-1.5 flex-1 text-sm leading-relaxed text-slate-500 dark:text-slate-400">
+        {description}
+      </p>
+      <button
+        onClick={onClick}
+        className={`mt-5 flex items-center gap-1.5 self-start rounded-lg px-4 py-2 text-sm font-semibold text-white shadow-sm transition ${btnMap[accent]}`}
+      >
+        {cta}
+        <ArrowRight size={15} />
+      </button>
+    </div>
+  );
+};
 
-          {/* Left Side */}
+// =========================================================
+// DASHBOARD OVERVIEW PAGE
+// =========================================================
 
-          <div className="max-w-3xl">
+const Dashboard = () => {
+  const [datasetOpen, setDatasetOpen] = useState(false);
+  const navigate = useNavigate();
 
-            <div className="mb-5 flex items-center gap-4">
+  return (
+    <div className="space-y-8">
+      {/* ───── HERO BANNER ───── */}
 
-              <div
-                className="
-                  flex h-14 w-14
-                  items-center justify-center
+      <section className="relative overflow-hidden rounded-2xl border border-blue-100 bg-gradient-to-br from-blue-50/70 via-violet-50/40 to-white px-8 py-10 dark:border-blue-500/15 dark:from-[#0b1329] dark:via-[#0d1020] dark:to-[#090d12]">
+        {/* Decorative blobs */}
+        <div className="pointer-events-none absolute -right-10 -top-10 h-48 w-48 rounded-full bg-violet-200/40 blur-3xl dark:bg-violet-500/5" />
 
-                  rounded-2xl
-
-                  bg-white
-                  text-orange-500
-                  shadow-sm
-
-                  dark:bg-[#211a15]
-                "
-              >
-                <Activity size={28} />
-              </div>
-
-              <div>
-
-                <h1
-                  className="
-                    text-4xl
-                    font-bold
-
-                    text-slate-900
-                    dark:text-white
-                  "
-                >
-                  Hospital Patient Stay Prediction
-                </h1>
-
-                <p className="mt-1 font-semibold text-orange-500">
-                  AI Powered Healthcare Analytics Dashboard
-                </p>
-
-              </div>
-
-            </div>
-
-            <p
-              className="
-                max-w-2xl
-                text-lg
-                leading-8
-
-                text-slate-500
-                dark:text-slate-400
-              "
-            >
-              Predict the expected length of stay of patients using
-              machine learning models and data-driven insights.
+        <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
+          {/* Text block */}
+          <div className="max-w-2xl">
+            <h1 className="text-3xl font-bold leading-tight text-slate-900 dark:text-white md:text-4xl">
+              StayWise
+            </h1>
+            <p className="mt-1 text-base font-semibold text-violet-600 dark:text-violet-400">
+              Predict Better. Plan Smarter. Manage Patient Flow.
+            </p>
+            <p className="mt-3 max-w-xl text-sm leading-relaxed text-slate-500 dark:text-slate-400">
+              An intelligent platform that uses machine learning to predict
+              expected patient length of stay, helping hospitals optimise bed
+              allocation, improve discharge planning, and streamline operational
+              workflows.
             </p>
 
-            {/* Buttons */}
-
-            <div className="mt-7 flex gap-4">
-
-              
-
+            {/* CTA row */}
+            <div className="mt-6 flex flex-wrap gap-3">
               <button
-                onClick={openDatasetSummary}
-                className="
-    flex items-center gap-2
-    rounded-xl
-    bg-orange-500
-    px-6 py-3
-    font-semibold
-    text-white
-    shadow-md
-    transition
-    hover:bg-orange-600
-  "
+                onClick={() => navigate("/prediction")}
+                className="flex items-center gap-2 rounded-xl bg-gradient-to-r from-blue-600 to-violet-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm shadow-blue-500/25 transition hover:from-blue-700 hover:to-violet-700"
               >
-                <BarChart3 size={19} />
+                <Sparkles size={16} />
+                Run a Prediction
+              </button>
+              <button
+                onClick={() => setDatasetOpen(true)}
+                className="flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-5 py-2.5 text-sm font-semibold text-slate-700 shadow-sm transition hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700"
+              >
+                <Database size={16} />
                 Explore Dataset
               </button>
-
             </div>
-
           </div>
-
-          {/* Right Illustration */}
-
-          <div
-            className="
-              hidden
-
-              rounded-3xl
-              bg-orange-100
-              p-8
-
-              dark:bg-[#211a15]
-
-              lg:block
-            "
-          >
-            <img
-              src="/hospital.png"
-              alt="Hospital"
-              className="h-48 w-80 object-contain"
-            />
-          </div>
-
         </div>
-
-      </section>
-            {/* ================= STATISTICS ================= */}
-
-      <section className="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-4">
-
-        <StatCard
-          title="Total Records"
-          value="318,438"
-          subtitle="Patient Records"
-          icon={Database}
-        />
-
-        <StatCard
-          title="Hospitals"
-          value="32"
-          subtitle="Across Regions"
-          icon={Building2}
-        />
-
-        <StatCard
-          title="Departments"
-          value="11"
-          subtitle="Medical Departments"
-          icon={Users}
-        />
-
-        <StatCard
-          title="Stay Categories"
-          value="11"
-          subtitle="Prediction Classes"
-          icon={Target}
-        />
-
       </section>
 
-      {/* ================= ABOUT SECTION ================= */}
+      {/* ───── KPI STAT CARDS ───── */}
 
-      <section
-        id="about-section"
-        className="
-          scroll-mt-8
-          grid grid-cols-1 gap-6
-          lg:grid-cols-2
-        "
-      >
-
-        {/* Project Objective */}
-
-        <div
-          className="
-            rounded-2xl
-            border border-slate-200
-            bg-white
-            p-7
-            shadow-sm
-
-            dark:border-[#29303a]
-            dark:bg-[#151a21]
-          "
-        >
-
-          <div className="mb-5 flex items-center gap-3">
-
-            <Target
-              size={24}
-              className="text-orange-500"
-            />
-
-            <h2
-              className="
-                text-xl
-                font-bold
-
-                text-slate-900
-                dark:text-white
-              "
-            >
-              Project Objective
-            </h2>
-
-          </div>
-
-          <p
-            className="
-              leading-7
-
-              text-slate-500
-              dark:text-slate-400
-            "
-          >
-            Predict how long a patient is expected to stay in
-            the hospital using Machine Learning algorithms.
-            This helps hospitals improve operational workflows
-            and resource utilization.
+      <section>
+        <div className="mb-4">
+          <p className="text-xs font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400">
+            Platform Overview
           </p>
-
-          <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2">
-
-            <div className="flex items-center gap-2">
-              <CheckCircle2
-                size={18}
-                className="text-orange-500"
-              />
-              <span className="font-medium text-slate-700 dark:text-slate-200">
-                Bed Management
-              </span>
-            </div>
-
-            <div className="flex items-center gap-2">
-              <CheckCircle2
-                size={18}
-                className="text-orange-500"
-              />
-              <span className="font-medium text-slate-700 dark:text-slate-200">
-                Resource Allocation
-              </span>
-            </div>
-
-            <div className="flex items-center gap-2">
-              <CheckCircle2
-                size={18}
-                className="text-orange-500"
-              />
-              <span className="font-medium text-slate-700 dark:text-slate-200">
-                Patient Scheduling
-              </span>
-            </div>
-
-            <div className="flex items-center gap-2">
-              <CheckCircle2
-                size={18}
-                className="text-orange-500"
-              />
-              <span className="font-medium text-slate-700 dark:text-slate-200">
-                Operational Planning
-              </span>
-            </div>
-
-          </div>
-
+          <h2 className="text-xl font-bold text-slate-900 dark:text-white">
+            Key Dataset &amp; Model Metrics
+          </h2>
         </div>
 
-        {/* ================= ABOUT DATASET ================= */}
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <StatCard
+            title="Total Patient Records"
+            value="318,438"
+            subtitle="Verified admission records"
+            icon={Users}
+          />
+          <StatCard
+            title="Hospital Facilities"
+            value="32"
+            subtitle="Distinct hospital codes"
+            icon={Building2}
+          />
+          <StatCard
+            title="Stay Categories"
+            value="11"
+            subtitle="0–10 to 100+ days range"
+            icon={Calendar}
+          />
+          <StatCard
+            title="Clinical Departments"
+            value="5"
+            subtitle="Specialised care units"
+            icon={Layers}
+          />
+        </div>
+      </section>
 
-        <div
-          className="
-            rounded-2xl
-            border border-slate-200
-            bg-white
-            p-7
-            shadow-sm
+      {/* ───── QUICK ACTIONS (PRIMARY FEATURES) ───── */}
 
-            dark:border-[#29303a]
-            dark:bg-[#151a21]
-          "
-        >
-
-          <div className="mb-5 flex items-center gap-3">
-
-            <Database
-              size={24}
-              className="text-orange-500"
-            />
-
-            <h2
-              className="
-                text-xl
-                font-bold
-
-                text-slate-900
-                dark:text-white
-              "
-            >
-              About the Dataset
-            </h2>
-
-          </div>
-
-          <p
-            className="
-              leading-7
-
-              text-slate-500
-              dark:text-slate-400
-            "
-          >
-            The dataset contains detailed information about
-            patients including demographics, admission
-            details, hospital information and clinical
-            attributes used for predicting patient stay.
+      <section>
+        <div className="mb-4">
+          <p className="text-xs font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400">
+            Workflows
           </p>
-
-          <div className="mt-6 grid grid-cols-2 gap-3 lg:grid-cols-4">
-
-            <div
-              className="
-                rounded-xl
-                border border-slate-200
-                bg-slate-50
-                p-3
-
-                dark:border-[#29303a]
-                dark:bg-[#10151b]
-              "
-            >
-              <FolderOpen
-                size={20}
-                className="mb-2 text-orange-500"
-              />
-
-              <p className="text-xs text-slate-500 dark:text-slate-400">
-                Source
-              </p>
-
-              <p className="font-bold text-slate-800 dark:text-white">
-                Kaggle
-              </p>
-            </div>
-
-            <div
-              className="
-                rounded-xl
-                border border-slate-200
-                bg-slate-50
-                p-3
-
-                dark:border-[#29303a]
-                dark:bg-[#10151b]
-              "
-            >
-              <CalendarDays
-                size={20}
-                className="mb-2 text-orange-500"
-              />
-
-              <p className="text-xs text-slate-500 dark:text-slate-400">
-                Records
-              </p>
-
-              <p className="font-bold text-slate-800 dark:text-white">
-                318K+
-              </p>
-            </div>
-
-            <div
-              className="
-                rounded-xl
-                border border-slate-200
-                bg-slate-50
-                p-3
-
-                dark:border-[#29303a]
-                dark:bg-[#10151b]
-              "
-            >
-              <Settings2
-                size={20}
-                className="mb-2 text-orange-500"
-              />
-
-              <p className="text-xs text-slate-500 dark:text-slate-400">
-                Features
-              </p>
-
-              <p className="font-bold text-slate-800 dark:text-white">
-                39
-              </p>
-            </div>
-
-            <div
-              className="
-                rounded-xl
-                border border-slate-200
-                bg-slate-50
-                p-3
-
-                dark:border-[#29303a]
-                dark:bg-[#10151b]
-              "
-            >
-              <Sparkles
-                size={20}
-                className="mb-2 text-orange-500"
-              />
-
-              <p className="text-xs text-slate-500 dark:text-slate-400">
-                Project
-              </p>
-
-              <p className="font-bold text-slate-800 dark:text-white">
-                2026
-              </p>
-
-            </div>
-
-          </div>
-
+          <h2 className="text-xl font-bold text-slate-900 dark:text-white">
+            Quick Actions
+          </h2>
         </div>
 
-      </section>
-            {/* ================= ANALYTICS ================= */}
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {/* 1. Predict Patient Stay */}
+          <QuickCard
+            icon={Sparkles}
+            title="Predict Patient Stay"
+            description="Predict expected length of stay for an individual patient based on admission attributes, illness severity, ward type, and bed grade."
+            cta="Predict Stay"
+            onClick={() => navigate("/prediction")}
+            accent="blue"
+          />
 
-      <section
-        id="analytics-section"
-        className="
-          scroll-mt-8
-          grid grid-cols-1 gap-6
-          xl:grid-cols-5
-        "
-      >
+          {/* 2. Bulk Prediction */}
+          <QuickCard
+            icon={Upload}
+            title="Bulk Prediction"
+            description="Upload CSV batches of patient admission records to generate high-throughput automated length-of-stay predictions."
+            cta="Upload CSV"
+            onClick={() => navigate("/bulk-prediction")}
+            accent="violet"
+          />
 
-        {/* Patient Stay Distribution */}
+          {/* 3. Stay Analytics */}
+          <QuickCard
+            icon={BarChart3}
+            title="Stay Analytics"
+            description="Explore historical stay distribution across 11 duration brackets, clinical departments, demographics, and admission paths."
+            cta="View Analytics"
+            onClick={() => navigate("/analytics")}
+            accent="blue"
+          />
 
-        <div
-          className="
-            rounded-2xl
-            border border-slate-200
-            bg-white
-            p-6
-            shadow-sm
-
-            dark:border-[#29303a]
-            dark:bg-[#151a21]
-
-            xl:col-span-3
-          "
-        >
-
-          <div className="mb-2">
-
-            <h2
-              className="
-                text-xl
-                font-bold
-
-                text-slate-900
-                dark:text-white
-              "
-            >
-              Patient Stay Distribution
-            </h2>
-
-            <p
-              className="
-                mt-1
-                text-sm
-
-                text-slate-500
-                dark:text-slate-400
-              "
-            >
-              Distribution of stay length across categories
-            </p>
-
-          </div>
-
-          <StayDistributionChart />
-
+          {/* 4. Model Evaluation */}
+          <QuickCard
+            icon={Brain}
+            title="Model Evaluation"
+            description="Inspect the XGBoost classifier's performance across 11 multi-class bins, confusion matrix, and baseline comparison."
+            cta="View Evaluation"
+            onClick={() => navigate("/model-evaluation")}
+            accent="indigo"
+          />
         </div>
-
-        {/* Department Breakdown */}
-
-        <div
-          className="
-            rounded-2xl
-            border border-slate-200
-            bg-white
-            p-6
-            shadow-sm
-
-            dark:border-[#29303a]
-            dark:bg-[#151a21]
-
-            xl:col-span-2
-          "
-        >
-
-          <div className="mb-2">
-
-            <h2
-              className="
-                text-xl
-                font-bold
-
-                text-slate-900
-                dark:text-white
-              "
-            >
-              Department Breakdown
-            </h2>
-
-            <p
-              className="
-                mt-1
-                text-sm
-
-                text-slate-500
-                dark:text-slate-400
-              "
-            >
-              Admissions volume split by department
-            </p>
-
-          </div>
-
-          <DepartmentChart />
-
-        </div>
-
       </section>
 
-      {/* ================= DATASET MODAL ================= */}
+      <Footer />
 
+      {/* Dataset Details Modal */}
       <DatasetModal
         isOpen={datasetOpen}
         onClose={() => setDatasetOpen(false)}
         darkMode={document.documentElement.classList.contains("dark")}
       />
-<Footer />
     </div>
   );
 };

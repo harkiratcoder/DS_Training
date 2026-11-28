@@ -1,12 +1,12 @@
-import { NavLink, useNavigate } from "react-router-dom";
+import { NavLink, useLocation } from "react-router-dom";
 
 import {
   Activity,
   BarChart3,
-  ChevronLeft,
-  Home,
-  Info,
+  BrainCircuit,
+  LayoutDashboard,
   Sparkles,
+  Upload,
 } from "lucide-react";
 
 interface SidebarProps {
@@ -15,379 +15,158 @@ interface SidebarProps {
   onPredictionClick: () => void;
 }
 
-const navigation = [
-  {
-    name: "Dashboard",
-    path: "/dashboard",
-    icon: Home,
-  },
-  {
-    name: "Prediction",
-    path: "/prediction",
-    icon: Sparkles,
-  },
-  {
-    name: "Analytics",
-    path: "/dashboard",
-    icon: BarChart3,
-  },
-  {
-    name: "About",
-    path: "/dashboard",
-    icon: Info,
-  },
-];
+// =========================================================
+// NAV LINK ITEM
+// =========================================================
+
+interface NavItemProps {
+  to: string;
+  icon: React.ElementType;
+  label: string;
+  collapsed: boolean;
+  badge?: string;
+}
+
+const NavItem = ({
+  to,
+  icon: Icon,
+  label,
+  collapsed,
+  badge,
+}: NavItemProps) => {
+  const location = useLocation();
+  const isActive = location.pathname === to;
+
+  return (
+    <NavLink
+      to={to}
+      className={() =>
+        [
+          "flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-all duration-150",
+          isActive
+            ? "bg-blue-500/10 text-blue-600 dark:bg-blue-500/15 dark:text-blue-400"
+            : "text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-white/5 dark:hover:text-slate-200",
+        ].join(" ")
+      }
+      title={collapsed ? label : undefined}
+    >
+      <Icon
+        size={18}
+        className={[
+          "shrink-0",
+          isActive
+            ? "text-blue-600 dark:text-blue-400"
+            : "text-slate-400 dark:text-slate-500",
+        ].join(" ")}
+      />
+      {!collapsed && (
+        <>
+          <span className="flex-1 truncate">{label}</span>
+          {badge && (
+            <span className="rounded-md bg-gradient-to-r from-violet-600 to-indigo-600 px-1.5 py-0.5 text-[10px] font-bold text-white shadow-sm">
+              {badge}
+            </span>
+          )}
+        </>
+      )}
+    </NavLink>
+  );
+};
+
+// =========================================================
+// SECTION LABEL
+// =========================================================
+
+const SectionLabel = ({
+  label,
+  collapsed,
+}: {
+  label: string;
+  collapsed: boolean;
+}) => {
+  if (collapsed) return <div className="my-2 h-px bg-slate-100 dark:bg-slate-800" />;
+  return (
+    <p className="mb-1 mt-5 px-3 text-[10px] font-bold tracking-widest text-slate-400 dark:text-slate-600 uppercase">
+      {label}
+    </p>
+  );
+};
+
+// =========================================================
+// SIDEBAR
+// =========================================================
 
 const Sidebar = ({
   collapsed,
-  onToggle,
-  onPredictionClick,
+  onToggle: _onToggle,
+  onPredictionClick: _onPredictionClick,
 }: SidebarProps) => {
-  const navigate = useNavigate();
-
-  const scrollToSection = (sectionId: string) => {
-    navigate("/dashboard");
-
-    setTimeout(() => {
-      document.getElementById(sectionId)?.scrollIntoView({
-        behavior: "smooth",
-        block: "center",
-      });
-    }, 150);
-  };
-
-  // Common styling for Prediction / Analytics / About
-  const navigationButtonClass = `
-    flex w-full items-center gap-4
-    rounded-xl px-4 py-3.5
-    font-semibold
-
-    text-slate-600
-    transition-all duration-200
-
-    hover:bg-orange-50
-    hover:text-orange-500
-
-    dark:text-slate-300
-    dark:hover:bg-orange-500/10
-    dark:hover:text-orange-400
-  `;
-
   return (
     <aside
-      className={`
-        fixed left-0 top-0 z-40
-        flex h-screen flex-col
-
-        border-r border-slate-200
-        bg-white
-
-        py-5
-
-        transition-all duration-300
-
-        dark:border-[#252c35]
-        dark:bg-[#11161d]
-
-        ${
-          collapsed
-            ? "w-[90px] px-4"
-            : "w-[280px] px-5"
-        }
-      `}
+      className={[
+        "fixed left-0 top-0 z-40 flex h-screen flex-col",
+        "border-r border-slate-200 bg-white",
+        "transition-all duration-300",
+        "dark:border-slate-800 dark:bg-[#0d1117]",
+        collapsed ? "w-[70px] px-3" : "w-[260px] px-4",
+      ].join(" ")}
     >
-      {/* ================= LOGO ================= */}
+      {/* ───── LOGO ───── */}
 
       <div
-        className={`
-          flex items-center
-          border-b border-slate-200
-          pb-5
-
-          dark:border-[#252c35]
-
-          ${
-            collapsed
-              ? "justify-center"
-              : "justify-between"
-          }
-        `}
+        className={[
+          "flex shrink-0 items-center border-b border-slate-100 py-4 dark:border-slate-800",
+          collapsed ? "justify-center" : "justify-between",
+        ].join(" ")}
       >
         <div className="flex items-center gap-3">
-          {/* Logo */}
-
-          <div
-            className="
-              flex h-12 w-12
-              shrink-0
-              items-center justify-center
-
-              rounded-xl
-              bg-orange-500
-              text-white
-
-              shadow-sm
-            "
-          >
-            <Activity size={25} />
+          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-blue-600 to-violet-600 text-white shadow-sm shadow-blue-500/20">
+            <Activity size={18} />
           </div>
-
-          {/* Logo Text */}
 
           {!collapsed && (
             <div>
-              <h1
-                className="
-                  text-[19px]
-                  font-bold
-                  text-slate-900
-
-                  dark:text-slate-50
-                "
-              >
-                Hospital AI
-              </h1>
-
-              <p
-                className="
-                  mt-0.5
-                  text-xs
-                  text-slate-500
-
-                  dark:text-slate-400
-                "
-              >
-                Healthcare Analytics
+              <p className="text-[15px] font-bold leading-none text-slate-900 dark:text-white">
+                StayWise
+              </p>
+              <p className="mt-0.5 text-[10px] font-medium text-slate-400 dark:text-slate-500">
+                Patient Stay &amp; Hospital Analytics
               </p>
             </div>
           )}
         </div>
-
-        {/* Collapse Button */}
-
-        {!collapsed && (
-          <button
-            onClick={onToggle}
-            aria-label="Collapse sidebar"
-            className="
-              flex h-9 w-9
-              items-center justify-center
-
-              rounded-lg
-
-              bg-slate-100
-              text-slate-500
-
-              transition
-
-              hover:bg-slate-200
-              hover:text-slate-700
-
-              dark:bg-[#1b2129]
-              dark:text-slate-400
-
-              dark:hover:bg-[#252c35]
-              dark:hover:text-white
-            "
-          >
-            <ChevronLeft size={19} />
-          </button>
-        )}
       </div>
 
-      {/* ================= NAVIGATION ================= */}
+      {/* ───── NAV ───── */}
 
-      <div className="mt-7">
-        {!collapsed && (
-          <p
-            className="
-              mb-3 px-3
+      <div className="flex-1 overflow-y-auto py-3">
 
-              text-xs
-              font-bold
-              tracking-[0.12em]
+        {/* Overview */}
+        <SectionLabel label="Overview" collapsed={collapsed} />
+        <NavItem to="/dashboard" icon={LayoutDashboard} label="Overview" collapsed={collapsed} />
 
-              text-slate-400
+        {/* Patient Stay Intelligence */}
+        <SectionLabel label="Patient Stay Intelligence" collapsed={collapsed} />
+        <NavItem to="/prediction" icon={Sparkles} label="Predict Patient Stay" collapsed={collapsed} badge="AI" />
+        <NavItem to="/bulk-prediction" icon={Upload} label="Bulk Prediction" collapsed={collapsed} />
 
-              dark:text-slate-500
-            "
-          >
-            NAVIGATION
-          </p>
-        )}
+        {/* Analytics */}
+        <SectionLabel label="Analytics" collapsed={collapsed} />
+        <NavItem to="/analytics" icon={BarChart3} label="Stay Analytics" collapsed={collapsed} />
 
-        <nav className="space-y-2">
-          {navigation.map((item) => {
-            const Icon = item.icon;
+        {/* Platform */}
+        <SectionLabel label="Platform" collapsed={collapsed} />
+        <NavItem to="/model-evaluation" icon={BrainCircuit} label="Model Evaluation" collapsed={collapsed} />
 
-            /* ================= PREDICTION ================= */
-
-            if (item.name === "Prediction") {
-  return (
-    <button
-      key={item.name}
-      onClick={() => {
-        navigate("/dashboard");
-        onPredictionClick();
-      }}
-      className="flex w-full items-center gap-4 rounded-xl px-4 py-3.5
-      font-semibold text-slate-500 transition
-      hover:bg-orange-50 hover:text-orange-500
-      dark:text-slate-400 dark:hover:bg-orange-500/10
-      dark:hover:text-orange-500"
-    >
-      <Icon size={21} />
-      {!collapsed && item.name}
-    </button>
-  );
-}
-
-            /* ================= ANALYTICS ================= */
-
-            if (item.name === "Analytics") {
-              return (
-                <button
-                  key={item.name}
-                  onClick={() =>
-                    scrollToSection("analytics-section")
-                  }
-                  className={navigationButtonClass}
-                >
-                  <Icon
-                    size={21}
-                    className="shrink-0"
-                  />
-
-                  {!collapsed && (
-                    <span>{item.name}</span>
-                  )}
-                </button>
-              );
-            }
-
-            /* ================= ABOUT ================= */
-
-            if (item.name === "About") {
-              return (
-                <button
-                  key={item.name}
-                  onClick={() =>
-                    scrollToSection("about-section")
-                  }
-                  className={navigationButtonClass}
-                >
-                  <Icon
-                    size={21}
-                    className="shrink-0"
-                  />
-
-                  {!collapsed && (
-                    <span>{item.name}</span>
-                  )}
-                </button>
-              );
-            }
-
-            /* ================= DASHBOARD ================= */
-
-            return (
-              <NavLink
-                key={item.name}
-                to={item.path}
-                className={({ isActive }) =>
-                  `
-                    flex items-center gap-4
-                    rounded-xl px-4 py-3.5
-
-                    font-semibold
-
-                    transition-all duration-200
-
-                    ${
-                      isActive
-                        ? `
-                          bg-orange-50
-                          text-orange-500
-
-                          dark:bg-[#4a2b1c]
-                          dark:text-orange-400
-                        `
-                        : `
-                          text-slate-600
-
-                          hover:bg-orange-50
-                          hover:text-orange-500
-
-                          dark:text-slate-300
-                          dark:hover:bg-orange-500/10
-                          dark:hover:text-orange-400
-                        `
-                    }
-                  `
-                }
-              >
-                <Icon
-                  size={21}
-                  className="shrink-0"
-                />
-
-                {!collapsed && (
-                  <span>{item.name}</span>
-                )}
-              </NavLink>
-            );
-          })}
-        </nav>
       </div>
 
-      {/* ================= BOTTOM ================= */}
+      {/* ───── FOOTER TAG ───── */}
 
       {!collapsed && (
-        <div
-          className="
-            mt-auto
-
-            border-t
-            border-slate-200
-
-            pt-5
-
-            dark:border-[#252c35]
-          "
-        >
-          <div
-            className="
-              rounded-2xl
-              border border-slate-200
-
-              bg-slate-50
-
-              px-4 py-4
-
-              text-center
-
-              shadow-sm
-
-              dark:border-[#252c35]
-              dark:bg-[#1a2027]
-            "
-          >
-            <p
-              className="
-                text-xs
-                font-medium
-                leading-5
-
-                text-slate-600
-
-                dark:text-slate-300
-              "
-            >
-              Hospital Patient Stay
-              <br />
-              Prediction System
-            </p>
-          </div>
+        <div className="shrink-0 border-t border-slate-100 py-4 dark:border-slate-800">
+          <p className="text-center text-[10px] font-medium text-slate-400 dark:text-slate-600">
+            StayWise v1.0 · ML-Powered
+          </p>
         </div>
       )}
     </aside>

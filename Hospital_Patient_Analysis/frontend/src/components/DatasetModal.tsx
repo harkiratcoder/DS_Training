@@ -43,7 +43,7 @@ const DatasetModal = ({
           className={`flex items-center justify-between px-6 py-5 border-b ${
             darkMode
               ? "bg-[#11161d] border-[#29303a]"
-              : "bg-orange-50 border-slate-200"
+              : "bg-blue-50/70 border-slate-200"
           }`}
         >
           <div className="flex items-center gap-3">
@@ -51,13 +51,13 @@ const DatasetModal = ({
             <div
               className={`h-11 w-11 rounded-xl flex items-center justify-center ${
                 darkMode
-                  ? "bg-orange-500/10"
-                  : "bg-orange-100"
+                  ? "bg-blue-500/10"
+                  : "bg-blue-100"
               }`}
             >
               <Database
                 size={22}
-                className="text-orange-500"
+                className="text-blue-600 dark:text-blue-400"
               />
             </div>
 
@@ -90,7 +90,7 @@ const DatasetModal = ({
             className={`rounded-lg p-2 transition ${
               darkMode
                 ? "hover:bg-[#232b35]"
-                : "hover:bg-orange-100"
+                : "hover:bg-blue-100/70 text-slate-600 hover:text-blue-600"
             }`}
           >
             <X
@@ -155,7 +155,7 @@ const DatasetModal = ({
 
           <button
             onClick={onClose}
-            className="mt-6 w-full rounded-xl bg-orange-500 py-3 font-semibold text-white hover:bg-orange-600 transition"
+            className="mt-6 w-full rounded-xl bg-gradient-to-r from-blue-600 to-violet-600 py-3 font-semibold text-white shadow-lg shadow-blue-500/20 hover:from-blue-700 hover:to-violet-700 transition"
           >
             Close
           </button>

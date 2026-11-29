@@ -1,5 +1,6 @@
 import os
 import json
+from datetime import datetime
 import joblib
 import pandas as pd
 from flask import Flask, request, jsonify
@@ -7,8 +8,10 @@ from flask_cors import CORS
 
 try:
     from .analytics import AnalyticsEngine
+    from . import history_db
 except (ImportError, ValueError):
     from analytics import AnalyticsEngine
+    import history_db
 
 app = Flask(__name__)
 CORS(app, resources={r"/*": {"origins": "*"}}, supports_credentials=False)
@@ -225,8 +228,29 @@ def predict():
         if not res["success"]:
             return jsonify({"success": False, "error": res["error"]}), 400
 
+        # Automatically save to persistent SQLite prediction history
+        pred_id = None
+        ref_id = data.get("referenceId")
+        ts = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+        try:
+            pred_id = history_db.save_prediction(
+                input_data=data,
+                predicted_stay=res["predictedStay"],
+                reference_id=ref_id,
+                timestamp=ts,
+            )
+            saved_rec = history_db.get_prediction_by_id(pred_id)
+            if saved_rec:
+                ref_id = saved_rec["referenceId"]
+                ts = saved_rec["predictionTimestamp"]
+        except Exception as db_err:
+            print(f"Warning: Failed to save prediction history: {db_err}")
+
         return jsonify({
             "success": True,
+            "predictionId": pred_id,
+            "referenceId": ref_id,
+            "predictionTimestamp": ts,
             "predictedStay": res["predictedStay"],
             "predictedClass": res["predictedClass"],
             "probabilities": res["allProbabilities"],
@@ -252,6 +276,22 @@ def predict_batch():
 
         results = predict_records(records)
         successful_count = sum(1 for r in results if r["success"])
+
+        # Automatically save successful bulk records into SQLite history
+        try:
+            bulk_saves = []
+            now_str = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+            for idx, raw in enumerate(records):
+                res_item = results[idx]
+                if res_item.get("success"):
+                    ref = res_item.get("referenceId") or raw.get("referenceId") or raw.get("rowId") or f"BULK-{idx + 1}"
+                    bulk_saves.append((raw, res_item["predictedStay"], ref, now_str))
+
+            if bulk_saves:
+                history_db.save_bulk_predictions(bulk_saves)
+        except Exception as db_err:
+            print(f"Warning: Failed to save batch prediction history: {db_err}")
+
         return jsonify({
             "success": True,
             "totalRecords": len(records),
@@ -259,6 +299,57 @@ def predict_batch():
             "failedRecords": len(records) - successful_count,
             "results": results,
         })
+    except Exception as error:
+        return jsonify({"success": False, "error": str(error)}), 500
+
+
+# ── Prediction History Endpoints ─────────────────────────
+
+@app.route("/history", methods=["GET", "OPTIONS"])
+def get_prediction_history():
+    try:
+        limit = int(request.args.get("limit", 1000))
+        offset = int(request.args.get("offset", 0))
+        history_items = history_db.get_history(limit=limit, offset=offset)
+        summary = history_db.get_history_summary()
+        return jsonify({
+            "success": True,
+            "total": summary["totalCount"],
+            "latestTimestamp": summary["latestTimestamp"],
+            "history": history_items,
+        })
+    except Exception as error:
+        return jsonify({"success": False, "error": str(error)}), 500
+
+
+@app.route("/history/<int:pred_id>", methods=["GET", "OPTIONS"])
+def get_prediction_detail(pred_id):
+    try:
+        record = history_db.get_prediction_by_id(pred_id)
+        if not record:
+            return jsonify({"success": False, "error": f"Prediction record #{pred_id} not found."}), 404
+        return jsonify({"success": True, "prediction": record})
+    except Exception as error:
+        return jsonify({"success": False, "error": str(error)}), 500
+
+
+@app.route("/history", methods=["POST", "OPTIONS"])
+def create_prediction_history_entry():
+    try:
+        payload = request.get_json() or {}
+        input_data = payload.get("inputs") or payload
+        stay = payload.get("predictedStay")
+        if not stay:
+            return jsonify({"success": False, "error": "predictedStay is required."}), 400
+
+        pred_id = history_db.save_prediction(
+            input_data=input_data,
+            predicted_stay=stay,
+            reference_id=payload.get("referenceId"),
+            timestamp=payload.get("predictionTimestamp"),
+        )
+        record = history_db.get_prediction_by_id(pred_id)
+        return jsonify({"success": True, "prediction": record}), 201
     except Exception as error:
         return jsonify({"success": False, "error": str(error)}), 500
 

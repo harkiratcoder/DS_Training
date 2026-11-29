@@ -1,13 +1,8 @@
 import {
-  Activity,
-  AlertTriangle,
   ArrowUpRight,
   BarChart2,
-  CheckCircle2,
   Cpu,
-  Database,
   Grid,
-  Info,
   Percent,
   Sliders,
   TrendingUp,
@@ -42,15 +37,15 @@ function getCellColor(value: number, isDiagonal: boolean, maxVal: number = 100):
   const intensity = Math.min(Math.round((value / maxVal) * 100), 100);
 
   if (isDiagonal) {
-    if (intensity > 50) return "bg-blue-600 text-white font-bold";
-    if (intensity > 25) return "bg-blue-500/80 text-white font-semibold";
-    if (intensity > 10) return "bg-blue-500/40 text-blue-900 dark:text-blue-100 font-medium";
-    return "bg-blue-500/20 text-blue-800 dark:text-blue-200";
+    if (intensity > 50) return "bg-[#0e6e60] text-white font-bold";
+    if (intensity > 25) return "bg-[#148677] text-white font-semibold";
+    if (intensity > 10) return "bg-[#EAF8F0] text-[#0e6e60] dark:bg-teal-950/60 dark:text-teal-200 font-medium";
+    return "bg-[#EAF8F0]/70 text-[#0e6e60] dark:text-teal-200";
   } else {
-    if (intensity > 25) return "bg-violet-500/40 text-violet-900 dark:text-violet-100 font-medium";
-    if (intensity > 10) return "bg-violet-500/20 text-violet-800 dark:text-violet-200";
-    if (intensity > 3) return "bg-violet-500/10 text-slate-700 dark:text-slate-300";
-    return "bg-slate-50 text-slate-600 dark:bg-slate-800/40 dark:text-slate-400";
+    if (intensity > 25) return "bg-slate-300 text-slate-900 dark:bg-slate-700 dark:text-slate-100 font-medium";
+    if (intensity > 10) return "bg-slate-200 text-slate-800 dark:bg-slate-800/80 dark:text-slate-200";
+    if (intensity > 3) return "bg-slate-100 text-slate-700 dark:bg-slate-800/40 dark:text-slate-300";
+    return "bg-slate-50 text-slate-600 dark:bg-slate-800/20 dark:text-slate-400";
   }
 }
 
@@ -60,12 +55,6 @@ function getCellColor(value: number, isDiagonal: boolean, maxVal: number = 100):
 
 const ModelEvaluation = () => {
   const [matrixView, setMatrixView] = useState<"percentages" | "counts">("percentages");
-  const [selectedCell, setSelectedCell] = useState<{
-    actual: string;
-    predicted: string;
-    value: number | string;
-    percentage: number;
-  } | null>(null);
 
   const {
     metadata,
@@ -74,7 +63,6 @@ const ModelEvaluation = () => {
     classLabels,
     perClassPerformance,
     confusionMatrix,
-    limitations,
   } = evaluationData;
 
   const maxRawCount = Math.max(...confusionMatrix.rawCounts.flat());
@@ -85,7 +73,7 @@ const ModelEvaluation = () => {
       <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
         <div>
           <div className="flex items-center gap-2">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-violet-200 bg-violet-50 px-3 py-1 text-xs font-semibold text-violet-700 dark:border-violet-500/20 dark:bg-violet-500/10 dark:text-violet-300">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#D2EFE0] bg-[#EAF8F0] px-3 py-1 text-xs font-semibold text-[#0e6e60] dark:border-teal-500/20 dark:bg-teal-950/40 dark:text-teal-300">
               <Cpu size={13} />
               Evaluation Benchmark
             </span>
@@ -96,24 +84,16 @@ const ModelEvaluation = () => {
           <h1 className="mt-2 text-3xl font-extrabold text-slate-900 dark:text-white">
             Model Evaluation &amp; Diagnostics
           </h1>
-          <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
-            Rigorous evaluation of the trained XGBoost classifier on 20% unseen test data (63,688 episodes).
-          </p>
         </div>
 
         {/* Prototype Warning Pill */}
-        <div className="flex items-center gap-2 rounded-xl border border-amber-200 bg-amber-50 px-4 py-2.5 text-xs text-amber-800 dark:border-amber-500/20 dark:bg-amber-500/10 dark:text-amber-300">
-          <AlertTriangle size={16} className="shrink-0 text-amber-600 dark:text-amber-400" />
-          <span>
-            <strong>Academic Prototype:</strong> Not clinically validated for diagnostic use.
-          </span>
-        </div>
+        
       </div>
 
       {/* ───── METRICS OVERVIEW (6 KEY METRICS) ───── */}
       <section>
         <div className="mb-3 flex items-center justify-between">
-          <h2 className="text-sm font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400">
+          <h2 className="text-sm font-bold uppercase tracking-wider text-[#0e6e60] dark:text-teal-400">
             Core Performance Metrics
           </h2>
           <span className="text-xs text-slate-400">Evaluated on Held-Out Test Set (No Data Leakage)</span>
@@ -121,11 +101,11 @@ const ModelEvaluation = () => {
 
         <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
           {/* Accuracy */}
-          <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-[#131920]">
+          <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-[#1e2942] dark:bg-[#101a33]">
             <p className="text-xs font-semibold text-slate-500 dark:text-slate-400">
               Overall Accuracy
             </p>
-            <h3 className="mt-2 text-2xl font-black text-blue-600 dark:text-blue-400">
+            <h3 className="mt-2 text-2xl font-black text-[#0e6e60] dark:text-teal-400">
               {(overallMetrics.accuracy * 100).toFixed(2)}%
             </h3>
             <p className="mt-1 text-[11px] text-emerald-600 dark:text-emerald-400 flex items-center gap-0.5 font-medium">
@@ -135,7 +115,7 @@ const ModelEvaluation = () => {
           </div>
 
           {/* Balanced Accuracy */}
-          <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-[#131920]">
+          <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-[#1e2942] dark:bg-[#101a33]">
             <p className="text-xs font-semibold text-slate-500 dark:text-slate-400">
               Balanced Accuracy
             </p>
@@ -148,11 +128,11 @@ const ModelEvaluation = () => {
           </div>
 
           {/* Weighted F1 */}
-          <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-[#131920]">
+          <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-[#1e2942] dark:bg-[#101a33]">
             <p className="text-xs font-semibold text-slate-500 dark:text-slate-400">
               Weighted F1-Score
             </p>
-            <h3 className="mt-2 text-2xl font-black text-violet-600 dark:text-violet-400">
+            <h3 className="mt-2 text-2xl font-black text-[#0e6e60] dark:text-teal-300">
               {(overallMetrics.weightedF1 * 100).toFixed(2)}%
             </h3>
             <p className="mt-1 text-[11px] text-slate-400">
@@ -161,7 +141,7 @@ const ModelEvaluation = () => {
           </div>
 
           {/* Macro F1 */}
-          <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-[#131920]">
+          <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-[#1e2942] dark:bg-[#101a33]">
             <p className="text-xs font-semibold text-slate-500 dark:text-slate-400">
               Macro F1-Score
             </p>
@@ -174,7 +154,7 @@ const ModelEvaluation = () => {
           </div>
 
           {/* Macro Precision */}
-          <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-[#131920]">
+          <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-[#1e2942] dark:bg-[#101a33]">
             <p className="text-xs font-semibold text-slate-500 dark:text-slate-400">
               Macro Precision
             </p>
@@ -187,7 +167,7 @@ const ModelEvaluation = () => {
           </div>
 
           {/* Macro Recall */}
-          <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-[#131920]">
+          <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-[#1e2942] dark:bg-[#101a33]">
             <p className="text-xs font-semibold text-slate-500 dark:text-slate-400">
               Macro Recall
             </p>
@@ -202,11 +182,11 @@ const ModelEvaluation = () => {
       </section>
 
       {/* ───── BASELINE COMPARISON ───── */}
-      <section className="rounded-3xl border border-slate-200 bg-white p-7 shadow-sm dark:border-slate-800 dark:bg-[#131920]">
+      <section className="rounded-3xl border border-slate-200 bg-white p-7 shadow-sm dark:border-[#1e2942] dark:bg-[#101a33]">
         <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
           <div>
             <div className="flex items-center gap-2">
-              <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-blue-50 text-blue-600 dark:bg-blue-500/10 dark:text-blue-400">
+              <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#EAF8F0] text-[#0e6e60] border border-[#D2EFE0] dark:bg-teal-950/40 dark:text-teal-400">
                 <TrendingUp size={16} />
               </span>
               <h2 className="text-lg font-bold text-slate-900 dark:text-white">
@@ -239,14 +219,14 @@ const ModelEvaluation = () => {
             <div className="mt-4 space-y-3">
               <div>
                 <div className="flex justify-between text-xs text-slate-500 mb-1">
-                  <span className="font-medium text-blue-600 dark:text-blue-400">XGBoost Classifier</span>
+                  <span className="font-medium text-[#0e6e60] dark:text-teal-400">XGBoost Classifier</span>
                   <span className="font-bold text-slate-800 dark:text-slate-200">
                     {(overallMetrics.accuracy * 100).toFixed(2)}%
                   </span>
                 </div>
                 <div className="h-3 w-full rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
                   <div
-                    className="h-full rounded-full bg-gradient-to-r from-blue-600 to-violet-600"
+                    className="h-full rounded-full bg-[#0e6e60]"
                     style={{ width: `${overallMetrics.accuracy * 100}%` }}
                   />
                 </div>
@@ -281,14 +261,14 @@ const ModelEvaluation = () => {
             <div className="mt-4 space-y-3">
               <div>
                 <div className="flex justify-between text-xs text-slate-500 mb-1">
-                  <span className="font-medium text-violet-600 dark:text-violet-400">XGBoost Classifier</span>
+                  <span className="font-medium text-[#0e6e60] dark:text-teal-300">XGBoost Classifier</span>
                   <span className="font-bold text-slate-800 dark:text-slate-200">
                     {(overallMetrics.weightedF1 * 100).toFixed(2)}%
                   </span>
                 </div>
                 <div className="h-3 w-full rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
                   <div
-                    className="h-full rounded-full bg-gradient-to-r from-violet-600 to-indigo-600"
+                    className="h-full rounded-full bg-[#0e6e60]"
                     style={{ width: `${overallMetrics.weightedF1 * 100}%` }}
                   />
                 </div>
@@ -314,10 +294,10 @@ const ModelEvaluation = () => {
       </section>
 
       {/* ───── PER-CLASS PERFORMANCE TABLE ───── */}
-      <section className="rounded-3xl border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-[#131920] overflow-hidden">
+      <section className="rounded-3xl border border-slate-200 bg-white shadow-sm dark:border-[#1e2942] dark:bg-[#101a33] overflow-hidden">
         <div className="border-b border-slate-100 p-6 dark:border-slate-800">
           <div className="flex items-center gap-2">
-            <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-violet-50 text-violet-600 dark:bg-violet-500/10 dark:text-violet-400">
+            <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#EAF8F0] text-[#0e6e60] border border-[#D2EFE0] dark:bg-teal-950/40 dark:text-teal-400">
               <BarChart2 size={16} />
             </span>
             <h2 className="text-lg font-bold text-slate-900 dark:text-white">
@@ -374,12 +354,12 @@ const ModelEvaluation = () => {
                     <td className="px-6 py-4 text-right font-mono text-slate-800 dark:text-slate-200">
                       {(row.recall * 100).toFixed(1)}%
                     </td>
-                    <td className="px-6 py-4 text-right font-mono font-bold text-blue-600 dark:text-blue-400">
+                    <td className="px-6 py-4 text-right font-mono font-bold text-[#0e6e60] dark:text-teal-400">
                       {(row.f1Score * 100).toFixed(1)}%
                     </td>
                     <td className="px-6 py-4 text-center">
                       {isDominant ? (
-                        <span className="inline-flex rounded-full bg-blue-50 px-2.5 py-0.5 text-xs font-semibold text-blue-700 dark:bg-blue-500/10 dark:text-blue-300">
+                        <span className="inline-flex rounded-full bg-[#EAF8F0] border border-[#D2EFE0] px-2.5 py-0.5 text-xs font-semibold text-[#0e6e60] dark:bg-teal-950/40 dark:text-teal-300">
                           Primary Class
                         </span>
                       ) : isRare ? (
@@ -401,11 +381,11 @@ const ModelEvaluation = () => {
       </section>
 
       {/* ───── CONFUSION MATRIX HEATMAP ───── */}
-      <section className="rounded-3xl border border-slate-200 bg-white p-7 shadow-sm dark:border-slate-800 dark:bg-[#131920]">
+      <section className="rounded-3xl border border-slate-200 bg-white p-7 shadow-sm dark:border-[#1e2942] dark:bg-[#101a33]">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <div className="flex items-center gap-2">
-              <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-blue-50 text-blue-600 dark:bg-blue-500/10 dark:text-blue-400">
+              <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#EAF8F0] text-[#0e6e60] border border-[#D2EFE0] dark:bg-teal-950/40 dark:text-teal-400">
                 <Grid size={16} />
               </span>
               <h2 className="text-lg font-bold text-slate-900 dark:text-white">
@@ -413,7 +393,7 @@ const ModelEvaluation = () => {
               </h2>
             </div>
             <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
-              Rows represent Actual ground truth stays; Columns represent Predicted stays. Blue diagonal = correct classifications.
+              Rows represent Actual ground truth stays; Columns represent Predicted stays. Teal diagonal = correct classifications.
             </p>
           </div>
 
@@ -423,7 +403,7 @@ const ModelEvaluation = () => {
               onClick={() => setMatrixView("percentages")}
               className={`flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
                 matrixView === "percentages"
-                  ? "bg-white text-blue-600 shadow-sm dark:bg-slate-700 dark:text-white"
+                  ? "bg-white text-[#0e6e60] shadow-sm dark:bg-slate-700 dark:text-white"
                   : "text-slate-600 hover:text-slate-900 dark:text-slate-400"
               }`}
             >
@@ -434,7 +414,7 @@ const ModelEvaluation = () => {
               onClick={() => setMatrixView("counts")}
               className={`flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
                 matrixView === "counts"
-                  ? "bg-white text-blue-600 shadow-sm dark:bg-slate-700 dark:text-white"
+                  ? "bg-white text-[#0e6e60] shadow-sm dark:bg-slate-700 dark:text-white"
                   : "text-slate-600 hover:text-slate-900 dark:text-slate-400"
               }`}
             >
@@ -501,14 +481,6 @@ const ModelEvaluation = () => {
                       return (
                         <div
                           key={predIdx}
-                          onMouseEnter={() =>
-                            setSelectedCell({
-                              actual: actualLabel,
-                              predicted: classLabels[predIdx],
-                              value: count,
-                              percentage,
-                            })
-                          }
                           className={`flex h-9 items-center justify-center rounded cursor-pointer transition-transform hover:scale-105 hover:z-10 text-[11px] font-mono ${cellColor}`}
                           title={`Actual: ${actualLabel}\nPredicted: ${classLabels[predIdx]}\nCount: ${count.toLocaleString()} (${percentage}%)`}
                         >
@@ -523,89 +495,12 @@ const ModelEvaluation = () => {
           </div>
         </div>
 
-        {/* Selected Cell Inspector */}
-        {selectedCell && (
-          <div className="mt-4 flex flex-wrap items-center justify-between rounded-xl border border-blue-100 bg-blue-50/70 p-3 text-xs text-blue-900 dark:border-blue-500/20 dark:bg-blue-500/10 dark:text-blue-200">
-            <div className="flex items-center gap-2">
-              <Info size={14} className="text-blue-600 dark:text-blue-400" />
-              <span>
-                <strong>Actual:</strong> {selectedCell.actual} &rarr;{" "}
-                <strong>Predicted:</strong> {selectedCell.predicted}
-              </span>
-            </div>
-            <div className="flex items-center gap-3 font-semibold">
-              <span>Patient Count: {selectedCell.value.toLocaleString()}</span>
-              <span>Class Share: {selectedCell.percentage}%</span>
-            </div>
-          </div>
-        )}
+        
       </section>
 
-      {/* ───── METHODOLOGY & LIMITATIONS ───── */}
-      <section className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-        {/* Evaluation Methodology */}
-        <div className="rounded-3xl border border-slate-200 bg-white p-7 shadow-sm dark:border-slate-800 dark:bg-[#131920]">
-          <div className="flex items-center gap-2">
-            <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-blue-50 text-blue-600 dark:bg-blue-500/10 dark:text-blue-400">
-              <Database size={16} />
-            </span>
-            <h2 className="text-lg font-bold text-slate-900 dark:text-white">
-              Evaluation Methodology
-            </h2>
-          </div>
-          <p className="mt-2 text-sm leading-relaxed text-slate-500 dark:text-slate-400">
-            To ensure zero data leakage and authentic reproducibility, the model was evaluated exclusively on a held-out test partition using standard protocols:
-          </p>
+      
 
-          <ul className="mt-4 space-y-2 text-xs text-slate-600 dark:text-slate-300">
-            <li className="flex items-start gap-2">
-              <CheckCircle2 size={15} className="mt-0.5 text-blue-600 dark:text-blue-400 shrink-0" />
-              <span><strong>80/20 Train-Test Split:</strong> Exactly 254,750 training episodes and 63,688 unseen test episodes (seed: 42).</span>
-            </li>
-            <li className="flex items-start gap-2">
-              <CheckCircle2 size={15} className="mt-0.5 text-blue-600 dark:text-blue-400 shrink-0" />
-              <span><strong>Preserved Model Artifacts:</strong> Inference was performed using the deployed <code>xgboost_model.pkl</code> without retraining or fine-tuning.</span>
-            </li>
-            <li className="flex items-start gap-2">
-              <CheckCircle2 size={15} className="mt-0.5 text-blue-600 dark:text-blue-400 shrink-0" />
-              <span><strong>Identical Preprocessing:</strong> Label encoders for Age and Illness Severity and 39 one-hot features matched the production pipeline.</span>
-            </li>
-          </ul>
-        </div>
-
-        {/* Known Limitations */}
-        <div className="rounded-3xl border border-slate-200 bg-white p-7 shadow-sm dark:border-slate-800 dark:bg-[#131920]">
-          <div className="flex items-center gap-2">
-            <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-amber-50 text-amber-600 dark:bg-amber-500/10 dark:text-amber-400">
-              <AlertTriangle size={16} />
-            </span>
-            <h2 className="text-lg font-bold text-slate-900 dark:text-white">
-              Model Limitations &amp; Risks
-            </h2>
-          </div>
-          <div className="mt-3 space-y-2">
-            {limitations.map((lim: string, idx: number) => (
-              <div key={idx} className="flex items-start gap-2 text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
-                <span className="mt-1 h-1.5 w-1.5 rounded-full bg-amber-500 shrink-0" />
-                <span>{lim}</span>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ───── CLINICAL DISCLAIMER BANNER ───── */}
-      <div className="rounded-2xl border border-blue-200 bg-blue-50/70 p-6 dark:border-blue-500/20 dark:bg-blue-500/10">
-        <div className="flex items-start gap-3">
-          <Activity size={20} className="mt-0.5 shrink-0 text-blue-600 dark:text-blue-400" />
-          <div className="text-xs leading-relaxed text-blue-800 dark:text-blue-200">
-            <strong className="block text-sm font-bold text-blue-900 dark:text-blue-100 mb-1">
-              Operational Decision Support Only · Not for Clinical Diagnosis
-            </strong>
-            
-          </div>
-        </div>
-      </div>
+      
     </div>
   );
 };

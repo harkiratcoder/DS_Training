@@ -24,25 +24,26 @@ const StatCard = ({
         shadow-sm
         transition-colors duration-300
 
-        dark:border-[#29303a]
-        dark:bg-[#151a21]
+        dark:border-[#1e2942]
+        dark:bg-[#101a33]
       "
     >
       {/* Icon */}
       <div
         className="
-          flex h-14 w-14
+          flex h-12 w-12
           shrink-0
           items-center justify-center
-          rounded-2xl
-          bg-blue-50
-          text-blue-600
-
-          dark:bg-blue-500/10
-          dark:text-blue-400
+          rounded-xl
+          bg-[#EAF8F0]
+          text-[#0e6e60]
+          border border-[#D2EFE0]
+          dark:bg-teal-950/40
+          dark:text-teal-300
+          dark:border-teal-800/40
         "
       >
-        <Icon size={26} />
+        <Icon size={22} />
       </div>
 
       {/* Information */}

@@ -47,117 +47,117 @@ const SECTION_FIELDS: {
   gridClass: string;
   fields: FieldConfig[];
 }[] = [
-  {
-    title: "Facility & Inpatient Accommodation",
-    icon: Building2,
-    colorClass: "bg-blue-50 text-blue-600 dark:bg-blue-500/10 dark:text-blue-400",
-    gridClass: "grid-cols-1 sm:grid-cols-2 lg:grid-cols-4",
-    fields: [
-      {
-        key: "hospitalCode",
-        label: "Hospital Code",
-        type: "select",
-        options: Array.from({ length: 32 }, (_, i) => ({ value: String(i + 1), label: `Hospital #${i + 1}` })),
-      },
-      {
-        key: "department",
-        label: "Department",
-        type: "select",
-        options: ["TB & Chest disease", "anesthesia", "gynecology", "radiotherapy", "surgery"].map((d) => ({
-          value: d,
-          label: d,
-        })),
-      },
-      {
-        key: "wardType",
-        label: "Ward Type",
-        type: "select",
-        options: ["P", "Q", "R", "S", "T", "U"].map((w) => ({ value: w, label: `Ward ${w}` })),
-      },
-      {
-        key: "bedGrade",
-        label: "Bed Grade",
-        type: "select",
-        options: [
-          { value: "1", label: "Grade 1 (Standard)" },
-          { value: "2", label: "Grade 2 (Semi-Private)" },
-          { value: "3", label: "Grade 3 (Private)" },
-          { value: "4", label: "Grade 4 (Deluxe / ICU)" },
-        ],
-      },
-    ],
-  },
-  {
-    title: "Admission Classification & Clinical Severity",
-    icon: HeartPulse,
-    colorClass: "bg-violet-50 text-violet-600 dark:bg-violet-500/10 dark:text-violet-400",
-    gridClass: "grid-cols-1 sm:grid-cols-2 lg:grid-cols-3",
-    fields: [
-      {
-        key: "admissionType",
-        label: "Type of Admission",
-        type: "select",
-        options: ["Emergency", "Trauma", "Urgent"].map((t) => ({ value: t, label: t })),
-      },
-      {
-        key: "severity",
-        label: "Severity of Illness",
-        type: "select",
-        options: ["Extreme", "Minor", "Moderate"].map((s) => ({ value: s, label: s })),
-      },
-      {
-        key: "availableRooms",
-        label: "Available Extra Rooms in Hospital",
-        type: "number",
-        placeholder: "e.g. 3",
-        min: 0,
-        max: 100,
-      },
-    ],
-  },
-  {
-    title: "Patient Demographics & Administrative Data",
-    icon: UserRound,
-    colorClass: "bg-blue-50 text-blue-600 dark:bg-blue-500/10 dark:text-blue-400",
-    gridClass: "grid-cols-1 sm:grid-cols-2 lg:grid-cols-4",
-    fields: [
-      {
-        key: "ageGroup",
-        label: "Patient Age Group",
-        type: "select",
-        options: ["0-10", "11-20", "21-30", "31-40", "41-50", "51-60", "61-70", "71-80", "81-90", "91-100"].map((a) => ({
-          value: a,
-          label: `${a} years`,
-        })),
-      },
-      {
-        key: "visitors",
-        label: "Visitors with Patient",
-        type: "number",
-        placeholder: "e.g. 2",
-        min: 0,
-        max: 35,
-      },
-      {
-        key: "cityCodePatient",
-        label: "City Code of Patient",
-        type: "number",
-        placeholder: "e.g. 8",
-        min: 1,
-        max: 50,
-      },
-      {
-        key: "admissionDeposit",
-        label: "Admission Deposit Amount (₹)",
-        type: "number",
-        placeholder: "e.g. 4500",
-        min: 0,
-        max: 100000,
-        step: "50",
-      },
-    ],
-  },
-];
+    {
+      title: "Facility & Inpatient Accommodation",
+      icon: Building2,
+      colorClass: "bg-[#EAF8F0] text-[#0e6e60] border border-[#D2EFE0] dark:bg-teal-950/40 dark:text-teal-300 dark:border-teal-800/40",
+      gridClass: "grid-cols-1 sm:grid-cols-2 lg:grid-cols-4",
+      fields: [
+        {
+          key: "hospitalCode",
+          label: "Hospital Code",
+          type: "select",
+          options: Array.from({ length: 32 }, (_, i) => ({ value: String(i + 1), label: `Hospital #${i + 1}` })),
+        },
+        {
+          key: "department",
+          label: "Department",
+          type: "select",
+          options: ["TB & Chest disease", "anesthesia", "gynecology", "radiotherapy", "surgery"].map((d) => ({
+            value: d,
+            label: d,
+          })),
+        },
+        {
+          key: "wardType",
+          label: "Ward Type",
+          type: "select",
+          options: ["P", "Q", "R", "S", "T", "U"].map((w) => ({ value: w, label: `Ward ${w}` })),
+        },
+        {
+          key: "bedGrade",
+          label: "Bed Grade",
+          type: "select",
+          options: [
+            { value: "1", label: "Grade 1 (Standard)" },
+            { value: "2", label: "Grade 2 (Semi-Private)" },
+            { value: "3", label: "Grade 3 (Private)" },
+            { value: "4", label: "Grade 4 (Deluxe / ICU)" },
+          ],
+        },
+      ],
+    },
+    {
+      title: "Admission Classification & Clinical Severity",
+      icon: HeartPulse,
+      colorClass: "bg-[#EAF8F0] text-[#0e6e60] border border-[#D2EFE0] dark:bg-teal-950/40 dark:text-teal-300 dark:border-teal-800/40",
+      gridClass: "grid-cols-1 sm:grid-cols-2 lg:grid-cols-3",
+      fields: [
+        {
+          key: "admissionType",
+          label: "Type of Admission",
+          type: "select",
+          options: ["Emergency", "Trauma", "Urgent"].map((t) => ({ value: t, label: t })),
+        },
+        {
+          key: "severity",
+          label: "Severity of Illness",
+          type: "select",
+          options: ["Extreme", "Minor", "Moderate"].map((s) => ({ value: s, label: s })),
+        },
+        {
+          key: "availableRooms",
+          label: "Available Extra Rooms in Hospital",
+          type: "number",
+          placeholder: "e.g. 3",
+          min: 0,
+          max: 100,
+        },
+      ],
+    },
+    {
+      title: "Patient Demographics & Administrative Data",
+      icon: UserRound,
+      colorClass: "bg-[#EAF8F0] text-[#0e6e60] border border-[#D2EFE0] dark:bg-teal-950/40 dark:text-teal-300 dark:border-teal-800/40",
+      gridClass: "grid-cols-1 sm:grid-cols-2 lg:grid-cols-4",
+      fields: [
+        {
+          key: "ageGroup",
+          label: "Patient Age Group",
+          type: "select",
+          options: ["0-10", "11-20", "21-30", "31-40", "41-50", "51-60", "61-70", "71-80", "81-90", "91-100"].map((a) => ({
+            value: a,
+            label: `${a} years`,
+          })),
+        },
+        {
+          key: "visitors",
+          label: "Visitors with Patient",
+          type: "number",
+          placeholder: "e.g. 2",
+          min: 0,
+          max: 35,
+        },
+        {
+          key: "cityCodePatient",
+          label: "City Code of Patient",
+          type: "number",
+          placeholder: "e.g. 8",
+          min: 1,
+          max: 50,
+        },
+        {
+          key: "admissionDeposit",
+          label: "Admission Deposit Amount (₹)",
+          type: "number",
+          placeholder: "e.g. 4500",
+          min: 0,
+          max: 100000,
+          step: "50",
+        },
+      ],
+    },
+  ];
 
 export default function Prediction() {
   const [form, setForm] = useState<PredictPayload>(initialForm);
@@ -240,10 +240,9 @@ export default function Prediction() {
 
   const getInputClass = (hasError?: string) => `
     h-[48px] w-full rounded-xl border px-3.5 text-sm outline-none transition
-    ${
-      hasError
-        ? "border-red-400 bg-red-50/40 text-red-900 focus:border-red-500 focus:ring-2 focus:ring-red-500/10 dark:border-red-500/40 dark:bg-red-500/10 dark:text-red-200"
-        : "border-slate-200 bg-slate-50 text-slate-800 placeholder:text-slate-400 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/10 dark:border-[#303844] dark:bg-[#0f141a] dark:text-slate-100 dark:placeholder:text-slate-500"
+    ${hasError
+      ? "border-red-400 bg-red-50/40 text-red-900 focus:border-red-500 focus:ring-2 focus:ring-red-500/10 dark:border-red-500/40 dark:bg-red-500/10 dark:text-red-200"
+      : "border-slate-200 bg-slate-50 text-slate-800 placeholder:text-slate-400 focus:border-[#0e6e60] focus:ring-2 focus:ring-[#0e6e60]/10 dark:border-[#1e2942] dark:bg-[#0c152b] dark:text-slate-100 dark:placeholder:text-slate-500"
     }
   `;
 
@@ -251,9 +250,6 @@ export default function Prediction() {
     <div className="space-y-8">
       <div>
         <h1 className="text-3xl font-extrabold text-slate-900 dark:text-white">Predict Patient Length of Stay</h1>
-        <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
-          Submit verified clinical and admission attributes to generate an ML-estimated stay duration bracket.
-        </p>
       </div>
 
       {serverError && (
@@ -270,13 +266,13 @@ export default function Prediction() {
       )}
 
       {/* Primary Admission Form */}
-      <div className="rounded-3xl border border-slate-200 bg-white p-7 shadow-sm dark:border-slate-800 dark:bg-[#131920] md:p-9">
+      <div className="rounded-3xl border border-slate-200 bg-white p-7 shadow-sm dark:border-[#1e2942] dark:bg-[#101a33] md:p-9">
         <div className="space-y-8">
           {SECTION_FIELDS.map((sec) => {
             const Icon = sec.icon;
             return (
               <div key={sec.title}>
-                <div className="flex items-center gap-2 pb-3 border-b border-slate-100 dark:border-slate-800">
+                <div className="flex items-center gap-2 pb-3 border-b border-slate-100 dark:border-[#1e2942]">
                   <span className={`flex h-7 w-7 items-center justify-center rounded-lg ${sec.colorClass}`}>
                     <Icon size={16} />
                   </span>
@@ -327,14 +323,14 @@ export default function Prediction() {
         {/* Footer Actions */}
         <div className="mt-9 flex flex-col items-center justify-between gap-4 border-t border-slate-100 pt-7 dark:border-slate-800 sm:flex-row">
           <p className="text-xs text-slate-400 dark:text-slate-500">
-            All 11 attributes required · Evaluates with trained XGBoost classifier
+            
           </p>
           <div className="flex items-center gap-3">
             <button
               type="button"
               onClick={handleReset}
               disabled={loading}
-              className="rounded-xl border border-slate-200 px-5 py-3 text-xs font-semibold text-slate-600 transition hover:bg-slate-100 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800"
+              className="rounded-xl border border-slate-200 px-5 py-3 text-xs font-semibold text-slate-600 transition hover:bg-slate-100 dark:border-[#1e2942] dark:text-slate-300 dark:hover:bg-[#18233c]"
             >
               Clear Form
             </button>
@@ -342,7 +338,7 @@ export default function Prediction() {
               type="button"
               onClick={handleSubmit}
               disabled={loading}
-              className="flex min-w-[200px] items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-blue-600 to-violet-600 px-8 py-3 text-sm font-semibold text-white shadow-lg shadow-blue-500/20 transition hover:from-blue-700 hover:to-violet-700 disabled:opacity-60"
+              className="flex min-w-[200px] items-center justify-center gap-2 rounded-xl bg-[#0e6e60] px-8 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-[#0a574c] disabled:opacity-60"
             >
               {loading ? (
                 <>
@@ -363,15 +359,15 @@ export default function Prediction() {
       {/* Result Modal Card */}
       {showResultModal && predictionResponse?.predictedStay && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-4 backdrop-blur-sm">
-          <div className="relative w-full max-w-md overflow-hidden rounded-3xl border border-slate-200/80 bg-white p-8 text-center shadow-2xl dark:border-slate-800 dark:bg-[#131920] sm:p-10">
+          <div className="relative w-full max-w-md overflow-hidden rounded-3xl border border-slate-200/80 bg-white p-8 text-center shadow-xl dark:border-[#1e2942] dark:bg-[#101a33] sm:p-10">
             <button
               onClick={() => setShowResultModal(false)}
-              className="absolute right-4 top-4 rounded-xl p-2 text-slate-400 transition hover:bg-slate-100 hover:text-slate-600 dark:hover:bg-slate-800 dark:hover:text-slate-200"
+              className="absolute right-4 top-4 rounded-xl p-2 text-slate-400 transition hover:bg-slate-100 hover:text-slate-600 dark:hover:bg-[#18233c] dark:hover:text-slate-200"
               aria-label="Close prediction result"
             >
               <X size={20} />
             </button>
-            <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-blue-500/10 to-violet-500/10 text-blue-600 dark:text-blue-400">
+            <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-[#EAF8F0] text-[#0e6e60] border border-[#D2EFE0] dark:bg-teal-950/40 dark:text-teal-400">
               <Clock size={32} />
             </div>
             <p className="mt-5 text-xs font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500">
@@ -386,13 +382,13 @@ export default function Prediction() {
                   setShowResultModal(false);
                   handleReset();
                 }}
-                className="flex-1 rounded-xl bg-gradient-to-r from-blue-600 to-violet-600 py-3 text-sm font-semibold text-white shadow-lg shadow-blue-500/20 transition hover:from-blue-700 hover:to-violet-700"
+                className="flex-1 rounded-xl bg-[#0e6e60] py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-[#0a574c]"
               >
                 Predict Another Patient
               </button>
               <button
                 onClick={() => setShowResultModal(false)}
-                className="rounded-xl border border-slate-200 px-5 py-3 text-sm font-semibold text-slate-700 transition hover:bg-slate-50 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800"
+                className="rounded-xl border border-slate-200 px-5 py-3 text-sm font-semibold text-slate-700 transition hover:bg-slate-50 dark:border-[#1e2942] dark:text-slate-200 dark:hover:bg-[#18233c]"
               >
                 Close
               </button>
@@ -402,11 +398,7 @@ export default function Prediction() {
       )}
 
       {/* Clinical Disclaimer */}
-      <div className="rounded-2xl border border-blue-200 bg-blue-50/70 p-5 dark:border-blue-500/20 dark:bg-blue-500/10">
-        <p className="text-xs leading-relaxed text-blue-800 dark:text-blue-200">
-          <strong>Mandatory Clinical Notice:</strong> This result is an experimental model estimate, not a medical recommendation or a clinically validated prediction. StayWise is designed solely for hospital capacity planning, bed utilisation estimation, and operational workflow management.
-        </p>
-      </div>
+      
     </div>
   );
 }

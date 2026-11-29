@@ -8,10 +8,7 @@ import {
   Clock,
   Users,
   AlertTriangle,
-  Activity,
-  ArrowRight,
 } from "lucide-react";
-import { Link } from "react-router-dom";
 import {
   fetchAnalyticsData,
   type AnalyticsFilters,
@@ -30,23 +27,23 @@ const STAY_CATEGORIES = [
 ];
 
 const DEPARTMENT_COLORS: Record<string, string> = {
-  gynecology: "#3B82F6",
-  radiotherapy: "#8B5CF6",
-  anesthesia: "#06B6D4",
+  gynecology: "#0F766E",
+  radiotherapy: "#0D9488",
+  anesthesia: "#0284C7",
   "TB & Chest disease": "#10B981",
   surgery: "#F59E0B",
 };
 
 const SEVERITY_COLORS: Record<string, string> = {
   Minor: "#10B981",
-  Moderate: "#3B82F6",
+  Moderate: "#0D9488",
   Extreme: "#EF4444",
 };
 
 const ADMISSION_COLORS: Record<string, string> = {
   Emergency: "#EF4444",
   Trauma: "#F59E0B",
-  Urgent: "#8B5CF6",
+  Urgent: "#0D9488",
 };
 
 const basePlotLayout = {
@@ -168,7 +165,7 @@ export default function Analytics() {
       sub: `(${kpis?.percentageOfTotal ?? 100}% of cohort)`,
       foot: "Out of 318,438 total admissions",
       icon: Users,
-      color: "bg-blue-500/10 text-blue-600 dark:bg-blue-500/20 dark:text-blue-400",
+      color: "bg-teal-500/10 text-teal-600 dark:bg-teal-500/20 dark:text-teal-400",
     },
     {
       label: "Hospitals Represented",
@@ -176,7 +173,7 @@ export default function Analytics() {
       sub: "/ 32 facilities",
       foot: "Across regions X, Y, and Z",
       icon: Building2,
-      color: "bg-violet-500/10 text-violet-600 dark:bg-violet-500/20 dark:text-violet-400",
+      color: "bg-cyan-500/10 text-cyan-600 dark:bg-cyan-500/20 dark:text-cyan-400",
     },
     {
       label: "Clinical Departments",
@@ -199,33 +196,10 @@ export default function Analytics() {
   return (
     <div className="space-y-8 pb-16">
       {/* Page Header */}
-      <div className="relative overflow-hidden rounded-2xl border border-slate-200/80 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-[#0d1117] md:p-8">
-        <div className="flex flex-col justify-between gap-4 md:flex-row md:items-center">
-          <div>
-            <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-white md:text-3xl">Stay Analytics</h1>
-            <p className="mt-1.5 max-w-3xl text-sm leading-relaxed text-slate-600 dark:text-slate-400">
-              Explore historical patient stay patterns across hospitals, clinical departments, and patient demographics.
-              Derived from 318,438 verified admissions to inform bed flow, resource allocation, and length-of-stay modeling.
-            </p>
-          </div>
-          <div className="flex items-center gap-3">
-            <Link
-              to="/model-evaluation"
-              className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-xs font-semibold text-slate-700 shadow-sm transition hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
-            >
-              Model Evaluation
-              <ArrowRight size={14} />
-            </Link>
-            <Link
-              to="/prediction"
-              className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-blue-600 to-violet-600 px-4 py-2.5 text-xs font-semibold text-white shadow-sm shadow-blue-500/20 transition hover:from-blue-700 hover:to-violet-700"
-            >
-              <Activity size={14} />
-              Predict Patient Stay
-            </Link>
-          </div>
-        </div>
-
+      <div className="relative overflow-hidden rounded-2xl border border-slate-200/80 bg-white p-6 shadow-sm dark:border-[#1e2942] dark:bg-[#101a33] md:p-8">
+        <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-white md:text-3xl">
+          Stay Analytics
+        </h1>
         {error && (
           <div className="mt-4 flex items-center gap-2 rounded-xl border border-red-500/20 bg-red-50 p-3 text-xs text-red-700 dark:border-red-500/30 dark:bg-red-950/30 dark:text-red-300">
             <AlertTriangle size={15} className="shrink-0 text-red-500" />
@@ -235,15 +209,15 @@ export default function Analytics() {
       </div>
 
       {/* Filter Bar */}
-      <div className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-[#0d1117]">
+      <div className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm dark:border-[#1e2942] dark:bg-[#101a33]">
         <div className="flex flex-col justify-between gap-3 border-b border-slate-100 pb-4 dark:border-slate-800/80 sm:flex-row sm:items-center">
           <div className="flex items-center gap-2">
-            <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-blue-500/10 text-blue-600 dark:bg-blue-500/20 dark:text-blue-400">
+            <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#EAF8F0] text-[#0e6e60] border border-[#D2EFE0] dark:bg-teal-950/40 dark:text-teal-400">
               <Filter size={15} />
             </div>
             <h2 className="text-sm font-semibold text-slate-900 dark:text-white">Filter Cohort</h2>
             {activeFilterList.length > 0 && (
-              <span className="rounded-full bg-blue-500/10 px-2 py-0.5 text-xs font-medium text-blue-600 dark:bg-blue-500/20 dark:text-blue-400">
+              <span className="rounded-full bg-[#EAF8F0] border border-[#D2EFE0] px-2 py-0.5 text-xs font-semibold text-[#0e6e60] dark:bg-teal-950/50 dark:text-teal-300">
                 {activeFilterList.length} active
               </span>
             )}
@@ -251,7 +225,7 @@ export default function Analytics() {
           {activeFilterList.length > 0 && (
             <button
               onClick={handleResetFilters}
-              className="inline-flex items-center gap-1.5 text-xs font-semibold text-blue-600 transition hover:text-blue-700 dark:text-blue-400 dark:hover:text-blue-300"
+              className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0e6e60] transition hover:text-[#0a574c] dark:text-teal-400 dark:hover:text-teal-300"
             >
               <RotateCcw size={13} />
               Reset All Filters
@@ -266,7 +240,7 @@ export default function Analytics() {
               <select
                 value={filters[cfg.key] || "all"}
                 onChange={(e) => handleFilterChange(cfg.key, e.target.value)}
-                className="w-full rounded-xl border border-slate-200 bg-white px-2.5 py-2 text-xs text-slate-800 transition focus:border-blue-500 focus:outline-none dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
+                className="w-full rounded-xl border border-slate-200 bg-white px-2.5 py-2 text-xs text-slate-800 transition focus:border-[#0e6e60] focus:outline-none dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
               >
                 <option value="all">{cfg.defaultLabel}</option>
                 {cfg.options.map((opt) => (
@@ -283,13 +257,13 @@ export default function Analytics() {
             {activeFilterList.map((item) => (
               <span
                 key={item.key}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-blue-500/20 bg-blue-500/10 px-2.5 py-1 text-xs font-medium text-blue-700 dark:border-blue-500/30 dark:bg-blue-500/15 dark:text-blue-300"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-[#D2EFE0] bg-[#EAF8F0] px-2.5 py-1 text-xs font-semibold text-[#0e6e60] dark:border-teal-800 dark:bg-teal-950/50 dark:text-teal-300"
               >
-                <span className="text-blue-500/70 dark:text-blue-400/70">{item.label}:</span>
+                <span className="text-[#0e6e60]/70 dark:text-teal-400/70">{item.label}:</span>
                 <span className="font-semibold">{item.value}</span>
                 <button
                   onClick={() => handleFilterChange(item.key, "all")}
-                  className="ml-0.5 rounded p-0.5 hover:bg-blue-500/20 dark:hover:bg-blue-400/20"
+                  className="ml-0.5 rounded p-0.5 hover:bg-[#d8f3e5] dark:hover:bg-teal-800"
                 >
                   ×
                 </button>
@@ -304,7 +278,7 @@ export default function Analytics() {
         {kpiCards.map((kpi, idx) => {
           const Icon = kpi.icon;
           return (
-            <div key={idx} className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-[#0d1117]">
+            <div key={idx} className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm dark:border-[#1e2942] dark:bg-[#101a33]">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-medium text-slate-500 dark:text-slate-400">{kpi.label}</span>
                 <div className={`flex h-9 w-9 items-center justify-center rounded-xl ${kpi.color}`}>
@@ -323,7 +297,7 @@ export default function Analytics() {
 
       {/* Empty State */}
       {kpis?.totalRecords === 0 && !loading && (
-        <div className="rounded-2xl border border-slate-200/80 bg-white p-12 text-center shadow-sm dark:border-slate-800 dark:bg-[#0d1117]">
+        <div className="rounded-2xl border border-slate-200/80 bg-white p-12 text-center shadow-sm dark:border-[#1e2942] dark:bg-[#101a33]">
           <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-amber-500/10 text-amber-600 dark:bg-amber-500/20 dark:text-amber-400">
             <AlertTriangle size={28} />
           </div>
@@ -333,7 +307,7 @@ export default function Analytics() {
           </p>
           <button
             onClick={handleResetFilters}
-            className="mt-5 inline-flex items-center gap-2 rounded-xl bg-blue-600 px-4 py-2 text-xs font-semibold text-white shadow-sm hover:bg-blue-700"
+            className="mt-5 inline-flex items-center gap-2 rounded-xl bg-[#0e6e60] px-4 py-2 text-xs font-semibold text-white shadow-sm hover:bg-[#0a574c]"
           >
             <RotateCcw size={14} />
             Reset All Filters
@@ -343,18 +317,18 @@ export default function Analytics() {
 
       {/* Chart 1: Stay Distribution */}
       {kpis && kpis.totalRecords > 0 && (
-        <div className="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-[#0d1117]">
+        <div className="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-sm dark:border-[#1e2942] dark:bg-[#101a33]">
           <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-center">
             <div>
               <div className="flex items-center gap-2">
-                <span className="flex h-2 w-2 rounded-full bg-blue-500" />
+                <span className="flex h-2 w-2 rounded-full bg-[#0e6e60]" />
                 <h2 className="text-base font-bold text-slate-900 dark:text-white">Chart 1: Patient Stay Distribution</h2>
               </div>
               <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
                 Patient volume and percentage share across all 11 standardized stay-duration tiers.
               </p>
             </div>
-            <div className="text-xs font-semibold text-blue-600 dark:text-blue-400">Peak: 21–30 Days (~27.5% of cohort)</div>
+            <div className="text-xs font-semibold text-[#0e6e60] dark:text-teal-400">Peak: 21–30 Days (~27.5% of cohort)</div>
           </div>
           <div className="mt-4 h-[380px] w-full">
             <Plot
@@ -365,8 +339,8 @@ export default function Analytics() {
                   customdata: data?.stayDistribution.map((d: StayDistributionItem) => d.percentage),
                   type: "bar",
                   marker: {
-                    color: data?.stayDistribution.map((_, idx) => (idx === 2 ? "#2563EB" : idx < 4 ? "#3B82F6" : idx < 7 ? "#6366F1" : "#8B5CF6")),
-                    line: { color: "#1E40AF", width: 1 },
+                    color: data?.stayDistribution.map((_, idx) => (idx === 2 ? "#0e6e60" : idx < 4 ? "#148677" : idx < 7 ? "#1c9f8d" : "#32b8a5")),
+                    line: { color: "#095045", width: 1 },
                   },
                   text: data?.stayDistribution.map((d: StayDistributionItem) => (d.count >= 1000 ? `${(d.count / 1000).toFixed(1)}k` : `${d.count}`)),
                   textposition: "outside",
@@ -388,11 +362,11 @@ export default function Analytics() {
 
       {/* Chart 2: Department-Wise Stay Analysis */}
       {kpis && kpis.totalRecords > 0 && (
-        <div className="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-[#0d1117]">
+        <div className="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-sm dark:border-[#1e2942] dark:bg-[#101a33]">
           <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
             <div>
               <div className="flex items-center gap-2">
-                <span className="flex h-2 w-2 rounded-full bg-violet-500" />
+                <span className="flex h-2 w-2 rounded-full bg-teal-600" />
                 <h2 className="text-base font-bold text-slate-900 dark:text-white">Chart 2: Department-Wise Stay Analysis</h2>
               </div>
               <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
@@ -404,9 +378,8 @@ export default function Analytics() {
                 <button
                   key={mode}
                   onClick={() => setDeptViewMode(mode)}
-                  className={`rounded-lg px-3 py-1 text-xs font-semibold transition ${
-                    deptViewMode === mode ? "bg-white text-blue-600 shadow-sm dark:bg-slate-800 dark:text-blue-400" : "text-slate-500 hover:text-slate-800 dark:text-slate-400"
-                  }`}
+                  className={`rounded-lg px-3 py-1 text-xs font-semibold transition ${deptViewMode === mode ? "bg-white text-[#0e6e60] shadow-sm dark:bg-slate-800 dark:text-teal-300" : "text-slate-500 hover:text-slate-800 dark:text-slate-400"
+                    }`}
                 >
                   {mode === "percentage" ? "Percentages (%)" : "Raw Counts"}
                 </button>
@@ -441,7 +414,7 @@ export default function Analytics() {
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
         {/* Severity */}
         {kpis && kpis.totalRecords > 0 && (
-          <div className="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-[#0d1117]">
+          <div className="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-sm dark:border-[#1e2942] dark:bg-[#101a33]">
             <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
               <div>
                 <div className="flex items-center gap-2">
@@ -455,9 +428,8 @@ export default function Analytics() {
                   <button
                     key={mode}
                     onClick={() => setSeverityViewMode(mode)}
-                    className={`rounded-lg px-2.5 py-1 text-xs font-semibold transition ${
-                      severityViewMode === mode ? "bg-white text-blue-600 shadow-sm dark:bg-slate-800 dark:text-blue-400" : "text-slate-500 hover:text-slate-800 dark:text-slate-400"
-                    }`}
+                    className={`rounded-lg px-2.5 py-1 text-xs font-semibold transition ${severityViewMode === mode ? "bg-white text-teal-800 shadow-sm dark:bg-slate-800 dark:text-teal-300" : "text-slate-500 hover:text-slate-800 dark:text-slate-400"
+                      }`}
                   >
                     {mode === "percentage" ? "%" : "Count"}
                   </button>
@@ -490,7 +462,7 @@ export default function Analytics() {
 
         {/* Admission Type */}
         {kpis && kpis.totalRecords > 0 && (
-          <div className="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-[#0d1117]">
+          <div className="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-sm dark:border-[#1e2942] dark:bg-[#101a33]">
             <div>
               <div className="flex items-center gap-2">
                 <span className="flex h-2 w-2 rounded-full bg-amber-500" />
@@ -525,11 +497,11 @@ export default function Analytics() {
 
       {/* Chart 3: Hospital-Wise Analysis */}
       {kpis && kpis.totalRecords > 0 && (
-        <div className="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-[#0d1117]">
+        <div className="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-sm dark:border-[#1e2942] dark:bg-[#101a33]">
           <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
             <div>
               <div className="flex items-center gap-2">
-                <span className="flex h-2 w-2 rounded-full bg-blue-600" />
+                <span className="flex h-2 w-2 rounded-full bg-teal-600" />
                 <h2 className="text-base font-bold text-slate-900 dark:text-white">Chart 3: Hospital-Wise Admission Volume & Stay Patterns</h2>
               </div>
               <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">Historical admissions distribution across all 32 hospitals in the healthcare network.</p>
@@ -539,9 +511,8 @@ export default function Analytics() {
                 <button
                   key={tab}
                   onClick={() => setSelectedHospitalTab(tab)}
-                  className={`rounded-lg px-3 py-1 text-xs font-semibold transition ${
-                    selectedHospitalTab === tab ? "bg-white text-blue-600 shadow-sm dark:bg-slate-800 dark:text-blue-400" : "text-slate-500 hover:text-slate-800 dark:text-slate-400"
-                  }`}
+                  className={`rounded-lg px-3 py-1 text-xs font-semibold transition ${selectedHospitalTab === tab ? "bg-white text-[#0e6e60] shadow-sm dark:bg-slate-800 dark:text-teal-300" : "text-slate-500 hover:text-slate-800 dark:text-slate-400"
+                    }`}
                 >
                   {tab === "top10" ? "Top 10 High-Volume" : "All 32 Hospitals"}
                 </button>
@@ -560,7 +531,7 @@ export default function Analytics() {
                       y: displayHospitals.map((h: HospitalAnalysisItem) => h.total),
                       customdata: displayHospitals.map((h: HospitalAnalysisItem) => h.percentage),
                       type: "bar",
-                      marker: { color: "#3B82F6", line: { color: "#1D4ED8", width: 1 } },
+                      marker: { color: "#0e6e60", line: { color: "#095045", width: 1 } },
                       text: displayHospitals.map((h: HospitalAnalysisItem) => (h.total >= 1000 ? `${(h.total / 1000).toFixed(1)}k` : `${h.total}`)),
                       textposition: "outside",
                       textfont: { size: 10, color: "#94A3B8" },
@@ -583,10 +554,10 @@ export default function Analytics() {
 
       {/* Chart 5: Age Group Analysis */}
       {kpis && kpis.totalRecords > 0 && (
-        <div className="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-[#0d1117]">
+        <div className="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-sm dark:border-[#1e2942] dark:bg-[#101a33]">
           <div>
             <div className="flex items-center gap-2">
-              <span className="flex h-2 w-2 rounded-full bg-indigo-500" />
+              <span className="flex h-2 w-2 rounded-full bg-teal-600" />
               <h2 className="text-base font-bold text-slate-900 dark:text-white">Chart 5: Age Group Cohort Stay Analysis</h2>
             </div>
             <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">Length-of-stay profile across 10 chronological age brackets (0–10 to 91–100 years).</p>
@@ -598,7 +569,7 @@ export default function Analytics() {
                 y: STAY_CATEGORIES.map((cat) => grp.proportions?.[cat] ?? 0),
                 name: `${grp.ageGroup} yrs (${grp.total.toLocaleString()})`,
                 type: "bar",
-                marker: { color: `hsl(${210 + idx * 8}, 80%, 55%)` },
+                marker: { color: `hsl(${165 + idx * 4}, 65%, 42%)` },
                 hovertemplate: `<b>Age ${grp.ageGroup} yrs</b><br>Stay: %{x} Days<br>Cohort Share: <b>%{y:.1f}%</b><extra></extra>`,
               }))}
               layout={{

@@ -11,38 +11,34 @@ const ThemeToggle = () => {
       aria-label="Toggle theme"
       className="
         flex
-        h-12
-        w-12
+        h-9
+        w-9
         items-center
         justify-center
         rounded-xl
-
         border
-        border-slate-300
+        border-slate-200
         bg-white
-        text-slate-800
-
+        text-slate-700
+        shadow-sm
         transition-all
-        duration-300
-
-        hover:scale-105
-        hover:bg-slate-100
-
-        dark:border-slate-700
-        dark:bg-slate-800
-        dark:text-white
-        dark:hover:bg-slate-700
+        duration-200
+        hover:bg-slate-50
+        dark:border-[#1e2942]
+        dark:bg-[#101a33]
+        dark:text-slate-200
+        dark:hover:bg-[#18233c]
       "
     >
       {theme === "dark" ? (
         <Sun
-          size={21}
-          className="text-yellow-400"
+          size={16}
+          className="text-amber-400"
         />
       ) : (
         <Moon
-          size={21}
-          className="text-slate-700"
+          size={16}
+          className="text-slate-600"
         />
       )}
     </button>

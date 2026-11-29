@@ -4,6 +4,8 @@ import {
   Activity,
   BarChart3,
   BrainCircuit,
+  ChevronRight,
+  History,
   LayoutDashboard,
   Sparkles,
   Upload,
@@ -40,12 +42,13 @@ const NavItem = ({
   return (
     <NavLink
       to={to}
+      replace
       className={() =>
         [
-          "flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-all duration-150",
+          "group flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-all duration-150",
           isActive
-            ? "bg-blue-500/10 text-blue-600 dark:bg-blue-500/15 dark:text-blue-400"
-            : "text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-white/5 dark:hover:text-slate-200",
+            ? "bg-[#18233c] text-white border border-[#233152] font-semibold shadow-sm"
+            : "text-slate-400 hover:bg-white/5 hover:text-white",
         ].join(" ")
       }
       title={collapsed ? label : undefined}
@@ -53,19 +56,22 @@ const NavItem = ({
       <Icon
         size={18}
         className={[
-          "shrink-0",
+          "shrink-0 transition-colors",
           isActive
-            ? "text-blue-600 dark:text-blue-400"
-            : "text-slate-400 dark:text-slate-500",
+            ? "text-teal-400"
+            : "text-slate-400 group-hover:text-slate-200",
         ].join(" ")}
       />
       {!collapsed && (
         <>
           <span className="flex-1 truncate">{label}</span>
           {badge && (
-            <span className="rounded-md bg-gradient-to-r from-violet-600 to-indigo-600 px-1.5 py-0.5 text-[10px] font-bold text-white shadow-sm">
+            <span className="rounded-md bg-[#0e6e60]/30 border border-[#0e6e60]/50 px-1.5 py-0.5 text-[10px] font-semibold text-teal-300">
               {badge}
             </span>
+          )}
+          {isActive && (
+            <ChevronRight size={14} className="text-slate-400 shrink-0" />
           )}
         </>
       )}
@@ -84,9 +90,9 @@ const SectionLabel = ({
   label: string;
   collapsed: boolean;
 }) => {
-  if (collapsed) return <div className="my-2 h-px bg-slate-100 dark:bg-slate-800" />;
+  if (collapsed) return <div className="my-2 h-px bg-slate-800" />;
   return (
-    <p className="mb-1 mt-5 px-3 text-[10px] font-bold tracking-widest text-slate-400 dark:text-slate-600 uppercase">
+    <p className="mb-1 mt-5 px-3 text-[10px] font-bold tracking-widest text-slate-500 uppercase">
       {label}
     </p>
   );
@@ -105,9 +111,8 @@ const Sidebar = ({
     <aside
       className={[
         "fixed left-0 top-0 z-40 flex h-screen flex-col",
-        "border-r border-slate-200 bg-white",
+        "border-r border-[#17223b] bg-[#0b1327] text-slate-200",
         "transition-all duration-300",
-        "dark:border-slate-800 dark:bg-[#0d1117]",
         collapsed ? "w-[70px] px-3" : "w-[260px] px-4",
       ].join(" ")}
     >
@@ -115,22 +120,22 @@ const Sidebar = ({
 
       <div
         className={[
-          "flex shrink-0 items-center border-b border-slate-100 py-4 dark:border-slate-800",
+          "flex shrink-0 items-center border-b border-slate-800/80 py-4",
           collapsed ? "justify-center" : "justify-between",
         ].join(" ")}
       >
         <div className="flex items-center gap-3">
-          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-blue-600 to-violet-600 text-white shadow-sm shadow-blue-500/20">
+          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#13223f] border border-teal-500/30 text-teal-400 shadow-sm">
             <Activity size={18} />
           </div>
 
           {!collapsed && (
             <div>
-              <p className="text-[15px] font-bold leading-none text-slate-900 dark:text-white">
+              <p className="text-[15px] font-bold leading-none text-white tracking-tight">
                 StayWise
               </p>
-              <p className="mt-0.5 text-[10px] font-medium text-slate-400 dark:text-slate-500">
-                Patient Stay &amp; Hospital Analytics
+              <p className="mt-0.5 text-[10px] font-medium text-slate-400">
+                Hospital Flow &amp; Analytics
               </p>
             </div>
           )}
@@ -147,8 +152,9 @@ const Sidebar = ({
 
         {/* Patient Stay Intelligence */}
         <SectionLabel label="Patient Stay Intelligence" collapsed={collapsed} />
-        <NavItem to="/prediction" icon={Sparkles} label="Predict Patient Stay" collapsed={collapsed} badge="AI" />
+        <NavItem to="/prediction" icon={Sparkles} label="Predict Patient Stay" collapsed={collapsed} />
         <NavItem to="/bulk-prediction" icon={Upload} label="Bulk Prediction" collapsed={collapsed} />
+        <NavItem to="/prediction-history" icon={History} label="Prediction History" collapsed={collapsed} />
 
         {/* Analytics */}
         <SectionLabel label="Analytics" collapsed={collapsed} />
@@ -160,15 +166,6 @@ const Sidebar = ({
 
       </div>
 
-      {/* ───── FOOTER TAG ───── */}
-
-      {!collapsed && (
-        <div className="shrink-0 border-t border-slate-100 py-4 dark:border-slate-800">
-          <p className="text-center text-[10px] font-medium text-slate-400 dark:text-slate-600">
-            StayWise v1.0 · ML-Powered
-          </p>
-        </div>
-      )}
     </aside>
   );
 };

@@ -10,7 +10,7 @@ const Footer = () => {
 
         <p className="mt-2 flex items-center justify-center gap-1.5 text-xs text-slate-400 dark:text-slate-500">
           Built with{" "}
-          <Heart size={13} className="fill-violet-500 text-violet-500 inline mx-0.5" />{" "}
+          <Heart size={13} className="fill-[#0e6e60] text-[#0e6e60] inline mx-0.5" />{" "}
           using React &bull; Vite &bull; Tailwind CSS &bull; Flask &bull; XGBoost
         </p>
 

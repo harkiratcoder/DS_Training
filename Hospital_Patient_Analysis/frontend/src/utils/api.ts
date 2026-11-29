@@ -74,6 +74,9 @@ export interface PredictResponse {
   predictedClass?: number;
   probabilities?: ClassProbability[];
   topAlternatives?: ClassProbability[];
+  predictionId?: number;
+  referenceId?: string;
+  predictionTimestamp?: string;
   error?: string;
   missingFields?: string[];
 }
@@ -510,3 +513,95 @@ export async function fetchAnalyticsData(
     isCohortSubset: true,
   };
 }
+
+// ─────────────────────────────────────────────────────────
+// PREDICTION HISTORY TYPES & CLIENT
+// ─────────────────────────────────────────────────────────
+
+export interface PredictionInputs {
+  hospitalCode: number | string;
+  department: string;
+  wardType: string;
+  admissionType: string;
+  severity: string;
+  ageGroup: string;
+  bedGrade: number | string;
+  availableRooms: number | string;
+  visitors: number | string;
+  cityCodePatient: number | string;
+  admissionDeposit: number | string;
+}
+
+export interface PredictionHistoryItem {
+  id: number;
+  referenceId: string;
+  predictionTimestamp: string;
+  predictedStay: string;
+  status: string;
+  createdAt?: string;
+  inputs: PredictionInputs;
+}
+
+export interface PredictionHistoryResponse {
+  success: boolean;
+  total: number;
+  latestTimestamp: string | null;
+  history: PredictionHistoryItem[];
+  error?: string;
+}
+
+export interface PredictionDetailResponse {
+  success: boolean;
+  prediction?: PredictionHistoryItem;
+  error?: string;
+}
+
+export async function fetchPredictionHistory(
+  limit: number = 1000
+): Promise<PredictionHistoryResponse> {
+  const response = await apiFetch(`/history?limit=${limit}`);
+  if (!response.ok) {
+    const err = await response.json().catch(() => ({}));
+    throw new Error(err.error || `Failed to fetch history (HTTP ${response.status})`);
+  }
+  return await response.json();
+}
+
+export async function fetchPredictionDetail(
+  id: number
+): Promise<PredictionHistoryItem> {
+  const response = await apiFetch(`/history/${id}`);
+  if (!response.ok) {
+    const err = await response.json().catch(() => ({}));
+    throw new Error(err.error || `Failed to fetch prediction #${id}`);
+  }
+  const data: PredictionDetailResponse = await response.json();
+  if (!data.success || !data.prediction) {
+    throw new Error(data.error || "Prediction record not found.");
+  }
+  return data.prediction;
+}
+
+export async function saveManualPredictionHistory(
+  payload: {
+    predictedStay: string;
+    referenceId?: string;
+    predictionTimestamp?: string;
+    inputs: PredictionInputs;
+  }
+): Promise<PredictionHistoryItem> {
+  const response = await apiFetch("/history", {
+    method: "POST",
+    body: JSON.stringify(payload),
+  });
+  if (!response.ok) {
+    const err = await response.json().catch(() => ({}));
+    throw new Error(err.error || "Failed to save prediction history.");
+  }
+  const data: PredictionDetailResponse = await response.json();
+  if (!data.success || !data.prediction) {
+    throw new Error(data.error || "Failed to persist record.");
+  }
+  return data.prediction;
+}
+

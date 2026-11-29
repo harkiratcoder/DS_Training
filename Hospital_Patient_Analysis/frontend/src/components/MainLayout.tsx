@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import type { ReactNode } from "react";
 import { useLocation } from "react-router-dom";
 
@@ -14,6 +14,7 @@ const PAGE_TITLES: Record<string, string> = {
   "/dashboard": "Overview",
   "/prediction": "Predict Patient Stay",
   "/bulk-prediction": "Bulk Prediction",
+  "/prediction-history": "Prediction History",
   "/analytics": "Stay Analytics",
   "/model-evaluation": "Model Evaluation",
 };
@@ -26,10 +27,25 @@ const MainLayout = ({
   const location = useLocation();
   const pageTitle = PAGE_TITLES[location.pathname] ?? "";
 
+  // Trap back and next browser arrows to prevent moving history pages
+  useEffect(() => {
+    window.history.pushState(null, "", window.location.href);
+
+    const handlePopState = (event: PopStateEvent) => {
+      event.preventDefault();
+      window.history.pushState(null, "", window.location.href);
+    };
+
+    window.addEventListener("popstate", handlePopState);
+    return () => {
+      window.removeEventListener("popstate", handlePopState);
+    };
+  }, [location.pathname]);
+
   const sidebarWidth = collapsed ? "ml-[70px]" : "ml-[260px]";
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900 transition-colors duration-300 dark:bg-[#090d12] dark:text-white">
+    <div className="min-h-screen bg-slate-50 text-slate-900 transition-colors duration-300 dark:bg-[#0b1327] dark:text-white">
       <Sidebar
         collapsed={collapsed}
         onToggle={() => setCollapsed(!collapsed)}

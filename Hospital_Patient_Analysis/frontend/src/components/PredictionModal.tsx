@@ -25,53 +25,53 @@ const SELECT_FIELDS: Array<{
   label: string;
   options: { value: string; label: string }[];
 }> = [
-  {
-    name: "hospitalCode",
-    label: "Hospital Code",
-    options: Array.from({ length: 32 }, (_, i) => ({ value: String(i + 1), label: `Hospital #${i + 1}` })),
-  },
-  {
-    name: "department",
-    label: "Department",
-    options: ["TB & Chest disease", "anesthesia", "gynecology", "radiotherapy", "surgery"].map((d) => ({
-      value: d,
-      label: d,
-    })),
-  },
-  {
-    name: "wardType",
-    label: "Ward Type",
-    options: ["P", "Q", "R", "S", "T", "U"].map((w) => ({ value: w, label: `Ward ${w}` })),
-  },
-  {
-    name: "bedGrade",
-    label: "Bed Grade",
-    options: [
-      { value: "1", label: "Grade 1 (Standard)" },
-      { value: "2", label: "Grade 2 (Semi-Private)" },
-      { value: "3", label: "Grade 3 (Private)" },
-      { value: "4", label: "Grade 4 (Deluxe / ICU)" },
-    ],
-  },
-  {
-    name: "admissionType",
-    label: "Admission Type",
-    options: ["Emergency", "Trauma", "Urgent"].map((t) => ({ value: t, label: t })),
-  },
-  {
-    name: "severity",
-    label: "Severity of Illness",
-    options: ["Minor", "Moderate", "Extreme"].map((s) => ({ value: s, label: s })),
-  },
-  {
-    name: "ageGroup",
-    label: "Age Group",
-    options: ["0-10", "11-20", "21-30", "31-40", "41-50", "51-60", "61-70", "71-80", "81-90", "91-100"].map((a) => ({
-      value: a,
-      label: `${a} years`,
-    })),
-  },
-];
+    {
+      name: "hospitalCode",
+      label: "Hospital Code",
+      options: Array.from({ length: 32 }, (_, i) => ({ value: String(i + 1), label: `Hospital #${i + 1}` })),
+    },
+    {
+      name: "department",
+      label: "Department",
+      options: ["TB & Chest disease", "anesthesia", "gynecology", "radiotherapy", "surgery"].map((d) => ({
+        value: d,
+        label: d,
+      })),
+    },
+    {
+      name: "wardType",
+      label: "Ward Type",
+      options: ["P", "Q", "R", "S", "T", "U"].map((w) => ({ value: w, label: `Ward ${w}` })),
+    },
+    {
+      name: "bedGrade",
+      label: "Bed Grade",
+      options: [
+        { value: "1", label: "Grade 1 (Standard)" },
+        { value: "2", label: "Grade 2 (Semi-Private)" },
+        { value: "3", label: "Grade 3 (Private)" },
+        { value: "4", label: "Grade 4 (Deluxe / ICU)" },
+      ],
+    },
+    {
+      name: "admissionType",
+      label: "Admission Type",
+      options: ["Emergency", "Trauma", "Urgent"].map((t) => ({ value: t, label: t })),
+    },
+    {
+      name: "severity",
+      label: "Severity of Illness",
+      options: ["Minor", "Moderate", "Extreme"].map((s) => ({ value: s, label: s })),
+    },
+    {
+      name: "ageGroup",
+      label: "Age Group",
+      options: ["0-10", "11-20", "21-30", "31-40", "41-50", "51-60", "61-70", "71-80", "81-90", "91-100"].map((a) => ({
+        value: a,
+        label: `${a} years`,
+      })),
+    },
+  ];
 
 const NUMBER_FIELDS: Array<{
   name: keyof PredictPayload;
@@ -80,11 +80,11 @@ const NUMBER_FIELDS: Array<{
   min: number;
   max: number;
 }> = [
-  { name: "availableRooms", label: "Available Extra Rooms", placeholder: "e.g. 3", min: 0, max: 100 },
-  { name: "visitors", label: "Visitors with Patient", placeholder: "e.g. 2", min: 0, max: 35 },
-  { name: "cityCodePatient", label: "Patient City Code", placeholder: "1–50", min: 1, max: 50 },
-  { name: "admissionDeposit", label: "Admission Deposit (₹)", placeholder: "e.g. 4500", min: 0, max: 100000 },
-];
+    { name: "availableRooms", label: "Available Extra Rooms", placeholder: "e.g. 3", min: 0, max: 100 },
+    { name: "visitors", label: "Visitors with Patient", placeholder: "e.g. 2", min: 0, max: 35 },
+    { name: "cityCodePatient", label: "Patient City Code", placeholder: "1–50", min: 1, max: 50 },
+    { name: "admissionDeposit", label: "Admission Deposit (₹)", placeholder: "e.g. 4500", min: 0, max: 100000 },
+  ];
 
 export default function PredictionModal({ onClose }: PredictionModalProps) {
   const [formData, setFormData] = useState<PredictPayload>(initialForm);
@@ -120,7 +120,7 @@ export default function PredictionModal({ onClose }: PredictionModalProps) {
     return (
       <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/75 p-4 backdrop-blur-md">
         <div className="w-full max-w-[480px] rounded-[26px] border border-slate-200 bg-white p-9 text-center shadow-2xl dark:border-[#303844] dark:bg-[#151a21]">
-          <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-blue-500/10 to-violet-500/10 text-blue-600 dark:text-blue-400">
+          <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-[#EAF8F0] text-[#0e6e60] border border-[#D2EFE0] dark:bg-teal-950/40 dark:text-teal-400">
             <CheckCircle2 size={32} />
           </div>
           <p className="mt-5 text-xs font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500">
@@ -136,7 +136,7 @@ export default function PredictionModal({ onClose }: PredictionModalProps) {
                 setFormData(initialForm);
                 setError("");
               }}
-              className="flex-1 rounded-xl bg-gradient-to-r from-blue-600 to-violet-600 py-3 text-sm font-semibold text-white shadow-lg shadow-blue-500/20 transition hover:from-blue-700 hover:to-violet-700"
+              className="flex-1 rounded-xl bg-[#0e6e60] py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-[#0a574c]"
             >
               Predict Another Patient
             </button>
@@ -153,15 +153,15 @@ export default function PredictionModal({ onClose }: PredictionModalProps) {
   }
 
   const inputClass =
-    "h-11 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm text-slate-800 outline-none transition focus:border-blue-500 focus:bg-white dark:border-[#303844] dark:bg-[#0f141a] dark:text-slate-100 dark:focus:border-blue-400";
+    "h-11 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm text-slate-800 outline-none transition focus:border-[#0e6e60] focus:bg-white dark:border-[#303844] dark:bg-[#0f141a] dark:text-slate-100 dark:focus:border-teal-400";
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-slate-950/75 p-5 backdrop-blur-md">
       <div className="my-auto w-full max-w-[920px] overflow-hidden rounded-[24px] border border-slate-200 bg-white shadow-2xl dark:border-[#303844] dark:bg-[#151a21]">
         {/* Header */}
-        <div className="flex items-center justify-between border-b border-slate-200 bg-[#111c35] px-8 py-5 dark:border-[#29313b] dark:bg-[#111827]">
+        <div className="flex items-center justify-between border-b border-slate-800 bg-[#0b1327] px-8 py-5">
           <div className="flex items-center gap-3">
-            <Sparkles size={24} className="text-blue-400" />
+            <Sparkles size={24} className="text-teal-400" />
             <div>
               <h2 className="text-lg font-bold text-white">Patient Stay Predictor</h2>
               <p className="text-xs text-slate-400">Enter patient admission details</p>
@@ -233,7 +233,7 @@ export default function PredictionModal({ onClose }: PredictionModalProps) {
             type="button"
             onClick={handlePredict}
             disabled={loading}
-            className="flex items-center gap-2 rounded-xl bg-gradient-to-r from-blue-600 to-violet-600 px-6 py-2.5 text-xs font-semibold text-white shadow-md shadow-blue-500/20 transition hover:from-blue-700 hover:to-violet-700 disabled:opacity-50"
+            className="flex items-center gap-2 rounded-xl bg-[#0e6e60] px-6 py-2.5 text-xs font-semibold text-white shadow-sm transition hover:bg-[#0a574c] disabled:opacity-50"
           >
             {loading ? <Loader2 size={15} className="animate-spin" /> : <Clock size={15} />}
             {loading ? "Predicting..." : "Predict Length of Stay"}

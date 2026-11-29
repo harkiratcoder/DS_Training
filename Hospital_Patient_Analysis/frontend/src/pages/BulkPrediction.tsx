@@ -289,16 +289,13 @@ const BulkPrediction = () => {
           <h1 className="text-3xl font-extrabold text-slate-900 dark:text-white">
             Bulk Patient Stay Prediction
           </h1>
-          <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
-            Upload CSV patient manifests to forecast length-of-stay across hospital cohorts in parallel.
-          </p>
         </div>
 
         {/* Action Buttons */}
         <div className="flex flex-wrap items-center gap-3">
           <button
             onClick={handleDownloadTemplate}
-            className="flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-xs font-semibold text-slate-700 shadow-sm transition hover:border-blue-300 hover:text-blue-600 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:text-blue-400"
+            className="flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-xs font-semibold text-slate-700 shadow-sm transition hover:border-[#0e6e60] hover:text-[#0e6e60] dark:border-[#1e2942] dark:bg-[#18233c] dark:text-slate-200 dark:hover:text-teal-400"
           >
             <Download size={15} />
             Download CSV Template
@@ -312,7 +309,7 @@ const BulkPrediction = () => {
           onDragOver={(e) => e.preventDefault()}
           onDrop={handleDrop}
           onClick={() => fileInputRef.current?.click()}
-          className="group flex flex-col items-center justify-center rounded-3xl border-2 border-dashed border-slate-200 bg-white p-12 text-center transition hover:border-blue-400 hover:bg-blue-50/20 dark:border-slate-800 dark:bg-[#131920] dark:hover:border-blue-500/40 cursor-pointer"
+          className="group flex flex-col items-center justify-center rounded-3xl border-2 border-dashed border-slate-200 bg-white p-12 text-center transition hover:border-[#0e6e60] hover:bg-[#EAF8F0]/30 dark:border-[#1e2942] dark:bg-[#101a33] dark:hover:border-teal-500/40 cursor-pointer"
         >
           <input
             type="file"
@@ -321,7 +318,7 @@ const BulkPrediction = () => {
             accept=".csv"
             className="hidden"
           />
-          <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-blue-50 text-blue-600 transition group-hover:scale-110 dark:bg-blue-500/10 dark:text-blue-400">
+          <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-[#EAF8F0] text-[#0e6e60] border border-[#D2EFE0] transition group-hover:scale-110 dark:bg-teal-950/40 dark:text-teal-400">
             <Upload size={30} />
           </div>
           <h3 className="mt-4 text-base font-bold text-slate-800 dark:text-white">
@@ -336,9 +333,9 @@ const BulkPrediction = () => {
         </div>
       ) : (
         /* ───── UPLOADED FILE STATUS BAR ───── */
-        <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-[#131920]">
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-[#1e2942] dark:bg-[#101a33]">
           <div className="flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-50 text-blue-600 dark:bg-blue-500/10 dark:text-blue-400">
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#EAF8F0] text-[#0e6e60] border border-[#D2EFE0] dark:bg-teal-950/40 dark:text-teal-400">
               <FileSpreadsheet size={20} />
             </div>
             <div>
@@ -363,7 +360,7 @@ const BulkPrediction = () => {
             <button
               onClick={handleRunBatch}
               disabled={loading || missingHeaders.length > 0}
-              className="flex items-center gap-2 rounded-xl bg-gradient-to-r from-blue-600 to-violet-600 px-5 py-2 text-xs font-semibold text-white shadow-sm shadow-blue-500/20 transition hover:from-blue-700 hover:to-violet-700 disabled:cursor-not-allowed disabled:opacity-50"
+              className="flex items-center gap-2 rounded-xl bg-[#0e6e60] px-5 py-2 text-xs font-semibold text-white shadow-sm transition hover:bg-[#0a574c] disabled:cursor-not-allowed disabled:opacity-50"
             >
               {loading ? (
                 <>
@@ -388,7 +385,7 @@ const BulkPrediction = () => {
           <div>
             <strong className="block font-bold">
               {fileError.toLowerCase().includes("api") ||
-              fileError.toLowerCase().includes("fetch")
+                fileError.toLowerCase().includes("fetch")
                 ? "Prediction Request Failed"
                 : "File Parsing Notice"}
             </strong>
@@ -409,8 +406,8 @@ const BulkPrediction = () => {
 
       {/* ───── PRE-INFERENCE PREVIEW (FIRST 5 ROWS) ───── */}
       {parsedRows.length > 0 && !results && (
-        <div className="rounded-3xl border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-[#131920] overflow-hidden">
-          <div className="border-b border-slate-100 p-5 dark:border-slate-800 flex items-center justify-between">
+        <div className="rounded-3xl border border-slate-200 bg-white shadow-sm dark:border-[#1e2942] dark:bg-[#101a33] overflow-hidden">
+          <div className="border-b border-slate-100 p-5 dark:border-[#1e2942] flex items-center justify-between">
             <div>
               <h3 className="text-sm font-bold text-slate-900 dark:text-white">
                 Parsed Data Preview (First 5 of {parsedRows.length} Records)
@@ -419,7 +416,7 @@ const BulkPrediction = () => {
                 Confirm columns before submitting to the XGBoost inference engine.
               </p>
             </div>
-            <span className="text-xs font-semibold text-blue-600 dark:text-blue-400">
+            <span className="text-xs font-semibold text-[#0e6e60] dark:text-teal-400">
               Ready for Processing
             </span>
           </div>
@@ -458,14 +455,14 @@ const BulkPrediction = () => {
         <div className="space-y-6">
           {/* Summary KPI Cards */}
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-            <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-[#131920]">
+            <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-[#1e2942] dark:bg-[#101a33]">
               <span className="text-xs font-semibold text-slate-500 dark:text-slate-400">Total Processed</span>
               <p className="mt-1 text-2xl font-black text-slate-900 dark:text-white">
                 {results.length} records
               </p>
             </div>
 
-            <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-[#131920]">
+            <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-[#1e2942] dark:bg-[#101a33]">
               <span className="text-xs font-semibold text-emerald-600 dark:text-emerald-400 flex items-center gap-1">
                 <CheckCircle2 size={13} />
                 Successfully Predicted
@@ -475,7 +472,7 @@ const BulkPrediction = () => {
               </p>
             </div>
 
-            <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-[#131920]">
+            <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-[#1e2942] dark:bg-[#101a33]">
               <span className="text-xs font-semibold text-red-600 dark:text-red-400 flex items-center gap-1">
                 <AlertCircle size={13} />
                 Flagged / Row Errors
@@ -487,38 +484,35 @@ const BulkPrediction = () => {
           </div>
 
           {/* Table Container */}
-          <div className="rounded-3xl border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-[#131920] overflow-hidden">
+          <div className="rounded-3xl border border-slate-200 bg-white shadow-sm dark:border-[#1e2942] dark:bg-[#101a33] overflow-hidden">
             {/* Table Controls Header */}
             <div className="border-b border-slate-100 p-5 dark:border-slate-800 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
               {/* Filter Tabs */}
               <div className="flex items-center gap-1.5 rounded-xl bg-slate-100 p-1 dark:bg-slate-800 text-xs">
                 <button
                   onClick={() => setFilterMode("all")}
-                  className={`rounded-lg px-3 py-1.5 font-semibold transition ${
-                    filterMode === "all"
-                      ? "bg-white text-blue-600 shadow-sm dark:bg-slate-700 dark:text-white"
-                      : "text-slate-600 hover:text-slate-900 dark:text-slate-400"
-                  }`}
+                  className={`rounded-lg px-3 py-1.5 font-semibold transition ${filterMode === "all"
+                    ? "bg-white text-[#0e6e60] shadow-sm dark:bg-slate-700 dark:text-teal-300"
+                    : "text-slate-600 hover:text-slate-900 dark:text-slate-400"
+                    }`}
                 >
                   All ({results.length})
                 </button>
                 <button
                   onClick={() => setFilterMode("success")}
-                  className={`rounded-lg px-3 py-1.5 font-semibold transition ${
-                    filterMode === "success"
-                      ? "bg-white text-emerald-600 shadow-sm dark:bg-slate-700 dark:text-white"
-                      : "text-slate-600 hover:text-slate-900 dark:text-slate-400"
-                  }`}
+                  className={`rounded-lg px-3 py-1.5 font-semibold transition ${filterMode === "success"
+                    ? "bg-white text-emerald-600 shadow-sm dark:bg-slate-700 dark:text-white"
+                    : "text-slate-600 hover:text-slate-900 dark:text-slate-400"
+                    }`}
                 >
                   Successful ({successfulCount})
                 </button>
                 <button
                   onClick={() => setFilterMode("error")}
-                  className={`rounded-lg px-3 py-1.5 font-semibold transition ${
-                    filterMode === "error"
-                      ? "bg-white text-red-600 shadow-sm dark:bg-slate-700 dark:text-white"
-                      : "text-slate-600 hover:text-slate-900 dark:text-slate-400"
-                  }`}
+                  className={`rounded-lg px-3 py-1.5 font-semibold transition ${filterMode === "error"
+                    ? "bg-white text-red-600 shadow-sm dark:bg-slate-700 dark:text-white"
+                    : "text-slate-600 hover:text-slate-900 dark:text-slate-400"
+                    }`}
                 >
                   Errors ({errorCount})
                 </button>
@@ -533,13 +527,13 @@ const BulkPrediction = () => {
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
                     placeholder="Search reference or stay..."
-                    className="h-8 rounded-xl border border-slate-200 bg-slate-50 pl-8 pr-3 text-xs outline-none focus:border-blue-500 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
+                    className="h-8 rounded-xl border border-slate-200 bg-slate-50 pl-8 pr-3 text-xs outline-none focus:border-[#0e6e60] dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
                   />
                 </div>
 
                 <button
                   onClick={() => handleExportCsv(false)}
-                  className="flex items-center gap-1.5 rounded-xl border border-blue-600 bg-blue-50 px-3 py-1.5 text-xs font-semibold text-blue-600 transition hover:bg-blue-100 dark:border-blue-500/20 dark:bg-blue-500/10 dark:text-blue-300"
+                  className="flex items-center gap-1.5 rounded-xl border border-[#D2EFE0] bg-[#EAF8F0] px-3 py-1.5 text-xs font-semibold text-[#0e6e60] transition hover:bg-[#d8f3e5] dark:border-teal-500/20 dark:bg-teal-950/40 dark:text-teal-300"
                   title="Export all predictions with formula injection protection"
                 >
                   <Download size={13} />
@@ -594,7 +588,7 @@ const BulkPrediction = () => {
                       <td className="px-5 py-3.5 font-bold text-slate-900 dark:text-white">
                         {r.predictedStay ?? <span className="text-slate-400 font-normal">N/A</span>}
                       </td>
-                      <td className="px-5 py-3.5 font-mono text-blue-600 dark:text-blue-400 font-semibold">
+                      <td className="px-5 py-3.5 font-mono text-[#0e6e60] dark:text-teal-400 font-semibold">
                         {r.percentage !== null ? `${r.percentage}%` : "-"}
                       </td>
                       <td className="px-5 py-3.5 text-slate-600 dark:text-slate-300">

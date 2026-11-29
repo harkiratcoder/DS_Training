@@ -14,6 +14,7 @@ import Prediction from "./pages/Prediction";
 import Analytics from "./pages/Analytics";
 import ModelEvaluation from "./pages/ModelEvaluation";
 import BulkPrediction from "./pages/BulkPrediction";
+import PredictionHistory from "./pages/PredictionHistory";
 
 function App() {
   const [predictionOpen, setPredictionOpen] = useState(false);
@@ -59,10 +60,10 @@ function App() {
             element={<ModelEvaluation />}
           />
 
-          {/* Clean Redirects for Removed Routes */}
+          {/* Prediction History */}
           <Route
             path="/prediction-history"
-            element={<Navigate to="/prediction" replace />}
+            element={<PredictionHistory />}
           />
           <Route
             path="/flow-intelligence"

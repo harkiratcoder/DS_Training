@@ -274,7 +274,8 @@ const PredictionHistory = () => {
                 {history.map((item) => (
                   <tr
                     key={item.id}
-                    className="transition hover:bg-slate-50/70 dark:hover:bg-[#18233c]/60"
+                    onClick={() => setSelectedRecord(item)}
+                    className="cursor-pointer transition hover:bg-slate-50/70 dark:hover:bg-[#18233c]/60"
                   >
                     {/* Patient / Reference */}
                     <td className="px-6 py-4 font-semibold text-slate-900 dark:text-white">
@@ -300,7 +301,10 @@ const PredictionHistory = () => {
                     {/* Action */}
                     <td className="px-6 py-4 text-right">
                       <button
-                        onClick={() => setSelectedRecord(item)}
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          setSelectedRecord(item);
+                        }}
                         className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-semibold text-slate-700 shadow-sm transition hover:border-[#0e6e60] hover:text-[#0e6e60] dark:border-[#1e2942] dark:bg-[#18233c] dark:text-slate-300 dark:hover:border-teal-500/50 dark:hover:text-teal-300"
                       >
                         <Eye size={13} />

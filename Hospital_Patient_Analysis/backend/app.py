@@ -229,20 +229,9 @@ def predict():
             return jsonify({"success": False, "error": res["error"]}), 400
 
         # Automatically save to persistent SQLite prediction history
-        pred_id = None
-        ref_id = data.get("referenceId")
-        ts = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+        pred_id, ref_id, ts = None, data.get("referenceId"), datetime.now().strftime("%Y-%m-%d %H:%M:%S")
         try:
-            pred_id = history_db.save_prediction(
-                input_data=data,
-                predicted_stay=res["predictedStay"],
-                reference_id=ref_id,
-                timestamp=ts,
-            )
-            saved_rec = history_db.get_prediction_by_id(pred_id)
-            if saved_rec:
-                ref_id = saved_rec["referenceId"]
-                ts = saved_rec["predictionTimestamp"]
+            pred_id, ref_id, ts = history_db.save_prediction(data, res["predictedStay"], ref_id, ts)
         except Exception as db_err:
             print(f"Warning: Failed to save prediction history: {db_err}")
 
@@ -342,7 +331,7 @@ def create_prediction_history_entry():
         if not stay:
             return jsonify({"success": False, "error": "predictedStay is required."}), 400
 
-        pred_id = history_db.save_prediction(
+        pred_id, _, _ = history_db.save_prediction(
             input_data=input_data,
             predicted_stay=stay,
             reference_id=payload.get("referenceId"),

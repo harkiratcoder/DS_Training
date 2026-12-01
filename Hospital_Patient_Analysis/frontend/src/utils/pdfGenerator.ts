@@ -34,21 +34,22 @@ export function generateHistoryPdf(history: PredictionHistoryItem[]): void {
     timeStyle: "short",
   });
 
-  // Table column layout (widths sum to ~780 pt, margins 31 pt each side)
+  // Table column layout across 780 pt usable width (x=32 to x=810)
   const columns = [
-    { title: "Ref ID", x: 32, w: 60 },
-    { title: "Timestamp", x: 94, w: 90 },
-    { title: "Predicted Stay", x: 186, w: 75 },
-    { title: "Department", x: 263, w: 85 },
-    { title: "Ward", x: 350, w: 35 },
-    { title: "Adm Type", x: 387, w: 65 },
-    { title: "Severity", x: 454, w: 55 },
-    { title: "Age", x: 511, w: 45 },
-    { title: "Bed", x: 558, w: 32 },
-    { title: "Rooms", x: 592, w: 45 },
-    { title: "Visitors", x: 639, w: 45 },
-    { title: "City", x: 686, w: 38 },
-    { title: "Deposit", x: 726, w: 75 },
+    { title: "Ref ID", x: 32, w: 68, max: 14 },
+    { title: "Timestamp", x: 102, w: 88, max: 19 },
+    { title: "Predicted Stay", x: 192, w: 78, max: 18 },
+    { title: "Hosp", x: 272, w: 30, max: 5 },
+    { title: "Department", x: 304, w: 84, max: 18 },
+    { title: "Ward", x: 390, w: 28, max: 4 },
+    { title: "Adm Type", x: 420, w: 54, max: 11 },
+    { title: "Severity", x: 476, w: 48, max: 10 },
+    { title: "Age", x: 526, w: 38, max: 8 },
+    { title: "Bed", x: 566, w: 28, max: 4 },
+    { title: "Rooms", x: 596, w: 36, max: 6 },
+    { title: "Visitors", x: 634, w: 40, max: 6 },
+    { title: "City", x: 676, w: 30, max: 5 },
+    { title: "Deposit", x: 708, w: 100, max: 16 },
   ];
 
   interface PdfObject {
@@ -164,12 +165,13 @@ export function generateHistoryPdf(history: PredictionHistoryItem[]): void {
       streamLines.push(`30 ${currentY} m 812 ${currentY} l S`);
       streamLines.push("Q");
 
-      // Extract values
+      // Extract values (including all 11 original input parameters)
       const inp = item.inputs || ({} as any);
       const rowValues = [
         item.referenceId || `PAT-${item.id}`,
         item.predictionTimestamp || "N/A",
         item.predictedStay || "N/A",
+        inp.hospitalCode !== undefined ? `#${inp.hospitalCode}` : "N/A",
         inp.department || "N/A",
         inp.wardType || "N/A",
         inp.admissionType || "N/A",
@@ -188,7 +190,8 @@ export function generateHistoryPdf(history: PredictionHistoryItem[]): void {
       streamLines.push("0.12 0.16 0.22 rg"); // Dark charcoal text
 
       columns.forEach((col, cIdx) => {
-        const val = rowValues[cIdx] || "";
+        const rawVal = rowValues[cIdx] || "";
+        const val = rawVal.length > col.max ? `${rawVal.slice(0, col.max - 1)}.` : rawVal;
         streamLines.push(`${col.x} ${currentY + 6} Td`);
         streamLines.push(`(${escapePdfText(val)}) Tj`);
         streamLines.push(`${-col.x} ${-(currentY + 6)} Td`);

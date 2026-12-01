@@ -8,7 +8,7 @@
 ![SQL](https://img.shields.io/badge/SQL-Database-orange)
 ![Machine Learning](https://img.shields.io/badge/Machine-Learning-green)
 ![Power BI](https://img.shields.io/badge/Power%20BI-Dashboard-yellow)
-![Status](https://img.shields.io/badge/Status-In%20Progress-yellow)
+![Status](https://img.shields.io/badge/Status-Completed-brightgreen)
 
 ---
 
@@ -167,22 +167,37 @@ The training covers the complete data science workflow — from Python programmi
 
 ---
 
+## 📓 45-Day Daily Diary (`Daily_Diary/`)
+
+All 45 daily internship reports are organized sequentially in [`Daily_Diary/`](Daily_Diary):
+
+| Phase | Days | Focus Area |
+|---|---|---|
+| Phase 1 | [Day 1](Daily_Diary/Day1.md) – [Day 10](Daily_Diary/Day10.md) | Python for Data Analysis (Basics, NumPy, Pandas, Filtering & Cleaning) |
+| Phase 2 | [Day 11](Daily_Diary/Day11.md) – [Day 18](Daily_Diary/Day18.md) | Data Visualization & Statistics (EDA, Matplotlib, Seaborn, Statistics & Customer Insights) |
+| Phase 3 | [Day 19](Daily_Diary/Day19.md) – [Day 25](Daily_Diary/Day25.md) | SQL & Database Management (`SELECT`, `WHERE`, Aggregates, `GROUP BY`, Joins & CRM Queries) |
+| Phase 4 | [Day 26](Daily_Diary/Day26.md) – [Day 35](Daily_Diary/Day35.md) | Introduction to Machine Learning (Supervised/Unsupervised Basics, Regression, Classification, Clustering & Evaluation) |
+| Phase 5 | [Day 36](Daily_Diary/Day36.md) – [Day 40](Daily_Diary/Day40.md) | Basic Introduction to AI Automation (Automation Awareness, Python Scripts, n8n/Make Overview, APIs & AI Agents) |
+| Phase 6 | [Day 41](Daily_Diary/Day41.md) – [Day 45](Daily_Diary/Day45.md) | Capstone Project: **StayWise – Patient Stay Prediction & Hospital Analytics Platform** |
+
+---
+
 # 🏥 Major Project
 
-## Hospital AI – Patient Stay Prediction System
+## StayWise – Patient Stay Prediction & Hospital Analytics Platform
 
-An end-to-end machine learning application designed to predict a patient's expected hospital stay category based on patient and hospital-related information.
+An end-to-end machine learning and healthcare flow analytics application designed to predict a patient's expected hospital stay category (across 11 duration brackets) and analyze 318,438 historical admissions.
 
 ### Key Features
 
-- Interactive healthcare dashboard
-- Patient stay prediction
-- Machine learning powered predictions
-- Data analytics and visualizations
-- Patient prediction interface
-- Light and dark mode
-- REST API integration
-- Cloud deployment
+- Interactive Overview & Dataset summary dashboard
+- Individual Patient Stay Prediction (11-field intake form with XGBoost inference)
+- High-throughput Bulk CSV Prediction (up to 500 records per batch with CSV export)
+- Interactive Stay Analytics dashboard with multi-dimensional Plotly charts and cohort filtering
+- Persistent SQLite Prediction History with detailed input inspection modal and PDF report export
+- Model Evaluation & Diagnostics view comparing XGBoost against majority-class baseline
+- Light Mode (default) and Dark Mode theme support
+- REST API integration & cloud deployment (Vercel & Render)
 
 ### Technology Stack
 

@@ -48,3 +48,6 @@ Thumbs.db
 
 # Large unused ML model
 notebooks/decision_tree_model.pkl
+
+# Local SQLite database
+backend/*.db

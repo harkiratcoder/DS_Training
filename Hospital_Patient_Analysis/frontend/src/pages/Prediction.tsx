@@ -358,10 +358,16 @@ export default function Prediction() {
 
       {/* Result Modal Card */}
       {showResultModal && predictionResponse?.predictedStay && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-4 backdrop-blur-sm">
-          <div className="relative w-full max-w-md overflow-hidden rounded-3xl border border-slate-200/80 bg-white p-8 text-center shadow-xl dark:border-[#1e2942] dark:bg-[#101a33] sm:p-10">
+        <div
+          onClick={handleReset}
+          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-4 backdrop-blur-sm"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="relative w-full max-w-md overflow-hidden rounded-3xl border border-slate-200/80 bg-white p-8 text-center shadow-xl dark:border-[#1e2942] dark:bg-[#101a33] sm:p-10"
+          >
             <button
-              onClick={() => setShowResultModal(false)}
+              onClick={handleReset}
               className="absolute right-4 top-4 rounded-xl p-2 text-slate-400 transition hover:bg-slate-100 hover:text-slate-600 dark:hover:bg-[#18233c] dark:hover:text-slate-200"
               aria-label="Close prediction result"
             >
@@ -378,16 +384,13 @@ export default function Prediction() {
             </h2>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <button
-                onClick={() => {
-                  setShowResultModal(false);
-                  handleReset();
-                }}
+                onClick={handleReset}
                 className="flex-1 rounded-xl bg-[#0e6e60] py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-[#0a574c]"
               >
                 Predict Another Patient
               </button>
               <button
-                onClick={() => setShowResultModal(false)}
+                onClick={handleReset}
                 className="rounded-xl border border-slate-200 px-5 py-3 text-sm font-semibold text-slate-700 transition hover:bg-slate-50 dark:border-[#1e2942] dark:text-slate-200 dark:hover:bg-[#18233c]"
               >
                 Close

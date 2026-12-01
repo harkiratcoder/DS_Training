@@ -1,23 +1,31 @@
 import os
 import sqlite3
-from datetime import datetime, timezone
+from datetime import datetime
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-DB_PATH = os.path.join(BASE_DIR, "prediction_history.db")
+DB_PATH = os.environ.get("HISTORY_DB_PATH") or os.path.join(BASE_DIR, "history.db")
+
+INSERT_SQL = """
+INSERT INTO prediction_history (
+    reference_id, prediction_timestamp, predicted_stay_category,
+    hospital_code, department, ward_type, admission_type,
+    severity_of_illness, age_group, bed_grade, available_extra_rooms,
+    visitors_with_patient, city_code_patient, admission_deposit,
+    prediction_status
+) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
+"""
 
 
 def get_connection():
-    """Returns a SQLite connection with row factory enabled."""
+    os.makedirs(os.path.dirname(DB_PATH), exist_ok=True)
     conn = sqlite3.connect(DB_PATH, timeout=30.0, check_same_thread=False)
     conn.row_factory = sqlite3.Row
     return conn
 
 
 def init_db():
-    """Initializes the prediction_history table and index if they do not exist."""
     with get_connection() as conn:
-        cursor = conn.cursor()
-        cursor.execute(
+        conn.execute(
             """
             CREATE TABLE IF NOT EXISTS prediction_history (
                 id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -40,17 +48,13 @@ def init_db():
             );
             """
         )
-        cursor.execute(
-            """
-            CREATE INDEX IF NOT EXISTS idx_history_timestamp 
-            ON prediction_history (prediction_timestamp DESC);
-            """
+        conn.execute(
+            "CREATE INDEX IF NOT EXISTS idx_history_timestamp ON prediction_history (prediction_timestamp DESC);"
         )
         conn.commit()
 
 
 def _format_row(row):
-    """Formats a SQLite row into a clean dictionary contract."""
     if not row:
         return None
     return {
@@ -59,7 +63,6 @@ def _format_row(row):
         "predictionTimestamp": row["prediction_timestamp"],
         "predictedStay": row["predicted_stay_category"],
         "status": row["prediction_status"] or "success",
-        "createdAt": row["created_at"],
         "inputs": {
             "hospitalCode": row["hospital_code"],
             "department": row["department"],
@@ -76,169 +79,62 @@ def _format_row(row):
     }
 
 
-def save_prediction(input_data, predicted_stay, reference_id=None, timestamp=None, status="success"):
-    """
-    Saves an individual successful prediction into SQLite.
-    Returns the newly created record ID.
-    """
-    if not timestamp:
-        timestamp = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+def _row_tuple(data, stay, ref=None, timestamp=None, status="success"):
+    return (
+        ref or data.get("referenceId") or data.get("rowId"),
+        timestamp or datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
+        stay,
+        int(data.get("hospitalCode") or 0),
+        str(data.get("department") or "").strip(),
+        str(data.get("wardType") or "").strip(),
+        str(data.get("admissionType") or "").strip(),
+        str(data.get("severity") or "").strip(),
+        str(data.get("ageGroup") or "").strip(),
+        float(data.get("bedGrade") or 0.0),
+        int(data.get("availableRooms") or 0),
+        int(data.get("visitors") or 0),
+        float(data.get("cityCodePatient") or 0.0),
+        float(data.get("admissionDeposit") or 0.0),
+        status,
+    )
 
-    # Safe extraction of all 11 fields
-    h_code = int(input_data.get("hospitalCode") or 0)
-    dept = str(input_data.get("department") or "").strip()
-    ward = str(input_data.get("wardType") or "").strip()
-    adm_type = str(input_data.get("admissionType") or "").strip()
-    sev = str(input_data.get("severity") or "").strip()
-    age = str(input_data.get("ageGroup") or "").strip()
-    bed = float(input_data.get("bedGrade") or 0.0)
-    rooms = int(input_data.get("availableRooms") or 0)
-    visitors = int(input_data.get("visitors") or 0)
-    city_pat = float(input_data.get("cityCodePatient") or 0.0)
-    deposit = float(input_data.get("admissionDeposit") or 0.0)
 
-    ref = reference_id or input_data.get("referenceId") or input_data.get("rowId")
-
+def save_prediction(input_data, predicted_stay, reference_id=None, timestamp=None):
+    row = _row_tuple(input_data, predicted_stay, reference_id, timestamp)
     with get_connection() as conn:
-        cursor = conn.cursor()
-        cursor.execute(
-            """
-            INSERT INTO prediction_history (
-                reference_id, prediction_timestamp, predicted_stay_category,
-                hospital_code, department, ward_type, admission_type,
-                severity_of_illness, age_group, bed_grade, available_extra_rooms,
-                visitors_with_patient, city_code_patient, admission_deposit,
-                prediction_status
-            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
-            """,
-            (
-                ref,
-                timestamp,
-                predicted_stay,
-                h_code,
-                dept,
-                ward,
-                adm_type,
-                sev,
-                age,
-                bed,
-                rooms,
-                visitors,
-                city_pat,
-                deposit,
-                status,
-            ),
-        )
-        conn.commit()
+        cursor = conn.execute(INSERT_SQL, row)
         last_id = cursor.lastrowid
-        # If no ref was given, assign clean patient ID
-        if not ref:
-            cursor.execute(
-                "UPDATE prediction_history SET reference_id = ? WHERE id = ?",
-                (f"PAT-{last_id:05d}", last_id),
-            )
-            conn.commit()
-        return last_id
-
-
-def save_bulk_predictions(success_records):
-    """
-    Batch inserts multiple successful predictions into SQLite.
-    success_records is a list of tuples: (input_data, predicted_stay, reference_id, timestamp)
-    """
-    if not success_records:
-        return 0
-
-    rows_to_insert = []
-    now_default = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
-
-    for raw, stay, ref, ts in success_records:
-        timestamp = ts or now_default
-        h_code = int(raw.get("hospitalCode") or 0)
-        dept = str(raw.get("department") or "").strip()
-        ward = str(raw.get("wardType") or "").strip()
-        adm_type = str(raw.get("admissionType") or "").strip()
-        sev = str(raw.get("severity") or "").strip()
-        age = str(raw.get("ageGroup") or "").strip()
-        bed = float(raw.get("bedGrade") or 0.0)
-        rooms = int(raw.get("availableRooms") or 0)
-        visitors = int(raw.get("visitors") or 0)
-        city_pat = float(raw.get("cityCodePatient") or 0.0)
-        deposit = float(raw.get("admissionDeposit") or 0.0)
-        reference = ref or raw.get("referenceId") or raw.get("rowId")
-
-        rows_to_insert.append((
-            reference,
-            timestamp,
-            stay,
-            h_code,
-            dept,
-            ward,
-            adm_type,
-            sev,
-            age,
-            bed,
-            rooms,
-            visitors,
-            city_pat,
-            deposit,
-            "success",
-        ))
-
-    with get_connection() as conn:
-        cursor = conn.cursor()
-        cursor.executemany(
-            """
-            INSERT INTO prediction_history (
-                reference_id, prediction_timestamp, predicted_stay_category,
-                hospital_code, department, ward_type, admission_type,
-                severity_of_illness, age_group, bed_grade, available_extra_rooms,
-                visitors_with_patient, city_code_patient, admission_deposit,
-                prediction_status
-            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
-            """,
-            rows_to_insert,
-        )
+        ref = row[0] or f"PAT-{last_id:05d}"
+        if not row[0]:
+            conn.execute("UPDATE prediction_history SET reference_id = ? WHERE id = ?", (ref, last_id))
         conn.commit()
-        return len(rows_to_insert)
+        return last_id, ref, row[1]
 
 
-def get_history(limit=500, offset=0):
-    """
-    Fetches prediction history ordered by newest prediction first.
-    Returns a list of dicts.
-    """
+def save_bulk_predictions(records):
+    if not records:
+        return 0
+    rows = [_row_tuple(raw, stay, ref, ts) for raw, stay, ref, ts in records]
     with get_connection() as conn:
-        cursor = conn.cursor()
-        cursor.execute(
-            """
-            SELECT * FROM prediction_history
-            WHERE prediction_status = 'success'
-            ORDER BY id DESC
-            LIMIT ? OFFSET ?;
-            """,
+        conn.executemany(INSERT_SQL, rows)
+        conn.commit()
+        return len(rows)
+
+
+def get_history(limit=1000, offset=0):
+    with get_connection() as conn:
+        rows = conn.execute(
+            "SELECT * FROM prediction_history WHERE prediction_status = 'success' ORDER BY id DESC LIMIT ? OFFSET ?;",
             (limit, offset),
-        )
-        rows = cursor.fetchall()
+        ).fetchall()
         return [_format_row(r) for r in rows]
 
 
 def get_history_summary():
-    """
-    Returns summary statistics for the history dashboard:
-    - totalCount: Total count of successful predictions.
-    - latestTimestamp: Prediction timestamp of the latest prediction.
-    """
     with get_connection() as conn:
-        cursor = conn.cursor()
-        cursor.execute(
-            """
-            SELECT COUNT(*) AS total_count, MAX(prediction_timestamp) AS latest_time
-            FROM prediction_history
-            WHERE prediction_status = 'success';
-            """
-        )
-        row = cursor.fetchone()
+        row = conn.execute(
+            "SELECT COUNT(*) AS total_count, MAX(prediction_timestamp) AS latest_time FROM prediction_history WHERE prediction_status = 'success';"
+        ).fetchone()
         return {
             "totalCount": row["total_count"] if row else 0,
             "latestTimestamp": row["latest_time"] if row and row["latest_time"] else None,
@@ -246,16 +142,9 @@ def get_history_summary():
 
 
 def get_prediction_by_id(pred_id):
-    """Fetches a single prediction record by primary key."""
     with get_connection() as conn:
-        cursor = conn.cursor()
-        cursor.execute(
-            "SELECT * FROM prediction_history WHERE id = ?;",
-            (pred_id,),
-        )
-        row = cursor.fetchone()
-        return _format_row(row) if row else None
+        row = conn.execute("SELECT * FROM prediction_history WHERE id = ?;", (pred_id,)).fetchone()
+        return _format_row(row)
 
 
-# Auto-initialize table schema on import
 init_db()
